@@ -159,7 +159,7 @@ window.siteCategories = [
   },
   {
     id: "product-catalog",
-    filter: "b2b",
+    filter: "ecommerce",
     title: "Produktový katalog",
     badge: "Demo k dispozici",
     status: "Hotové demo",
