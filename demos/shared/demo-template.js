@@ -177,9 +177,7 @@
         <section class="hero hero-panel">
           <div class="hero-media" aria-hidden="true">
             <img src="${image}" alt="">
-            <video class="hero-video" muted loop playsinline preload="metadata" poster="${image}">
-              <source src="${heroVideo}" type="video/mp4">
-            </video>
+            <video class="hero-video" muted loop playsinline preload="none" poster="${image}" data-src="${heroVideo}"></video>
           </div>
           <div class="wrap hero-grid">
             <div class="hero-content">${content}</div>
@@ -199,9 +197,7 @@
         <section class="hero hero-showcase">
           <div class="hero-media" aria-hidden="true">
             <img src="${image}" alt="">
-            <video class="hero-video" muted loop playsinline preload="metadata" poster="${image}">
-              <source src="${heroVideo}" type="video/mp4">
-            </video>
+            <video class="hero-video" muted loop playsinline preload="none" poster="${image}" data-src="${heroVideo}"></video>
           </div>
           <div class="wrap hero-grid">
             <div class="hero-content">${content}</div>
@@ -215,9 +211,7 @@
       <section class="hero hero-${heroMode}">
         <div class="hero-media" aria-hidden="true">
           <img src="${image}" alt="">
-          <video class="hero-video" muted loop playsinline preload="metadata" poster="${image}">
-            <source src="${heroVideo}" type="video/mp4">
-          </video>
+          <video class="hero-video" muted loop playsinline preload="none" poster="${image}" data-src="${heroVideo}"></video>
         </div>
         <div class="wrap hero-content">${content}</div>
       </section>
@@ -226,8 +220,8 @@
 
   const nav = () => `
     <div class="demo-bar">
-      <span>${cfg.demoLabel}</span>${isSaleActive() ? `<span>·</span><strong>-50% <b data-sale-countdown>03:00:00</b></strong>` : ""}<span>·</span>
-      <a href="../../index.html#catalog">← Zpět</a><span>·</span>
+      <span>${cfg.demoLabel}</span>${isSaleActive() ? `<span class="demo-separator" aria-hidden="true">·</span><strong>-50% <b data-sale-countdown>03:00:00</b></strong>` : ""}<span class="demo-separator" aria-hidden="true">·</span>
+      <a href="../../index.html#catalog">← Zpět</a><span class="demo-separator" aria-hidden="true">·</span>
       <a class="order" href="#request">Objednat podobný web</a>
     </div>
     <nav class="site-nav" aria-label="${cfg.brand} navigation">
@@ -630,13 +624,20 @@
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const inAppBrowser = /FBAN|FBAV|FB_IAB|Instagram|Messenger/i.test(navigator.userAgent || "");
 
+  const postersOnly = reducedMotion || inAppBrowser || window.matchMedia("(max-width: 640px)").matches || navigator.connection?.saveData;
+
   document.querySelectorAll(".hero-video").forEach((item) => {
-    if (reducedMotion || inAppBrowser) {
+    if (postersOnly) {
       item.classList.add("is-disabled");
       item.pause();
       return;
     }
     const start = () => {
+      if (!item.dataset.src) return;
+      const source = document.createElement("source");
+      source.src = item.dataset.src;
+      source.type = "video/mp4";
+      item.appendChild(source);
       item.addEventListener("canplay", () => item.classList.add("is-ready"), { once: true });
       item.play().catch(() => item.classList.remove("is-ready"));
     };
@@ -646,7 +647,7 @@
 
   document.querySelectorAll(".lazy-video").forEach((item) => {
     const src = item.dataset.src;
-    if (!src || reducedMotion || inAppBrowser) {
+    if (!src || postersOnly) {
       item.classList.add("is-disabled");
       return;
     }

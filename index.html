@@ -8,30 +8,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=mobile-solid-scroll-fix-2">
+  <link rel="stylesheet" href="assets/css/style.css?v=portfolio-mobile-20261203-1">
 </head>
-<body>
-  <div class="site-preloader" id="sitePreloader" aria-hidden="true">
-    <div class="preloader-card">
-      <span class="preloader-mark">N/</span>
-      <strong>Nikolaj Dev</strong>
-      <p>Websites • Landing Pages • MVP</p>
-      <small>Preparing your digital presence</small>
-      <i></i>
-    </div>
-  </div>
-
-  <div class="site-page-wallpaper" aria-hidden="true">
-    <img src="assets/img/lower-text-wallpaper-poster.jpg" alt="" loading="eager" decoding="async">
-    <video class="site-wallpaper-video" autoplay muted loop playsinline preload="metadata" poster="assets/img/lower-text-wallpaper-poster.jpg">
-      <source src="assets/video/lower-text-wallpaper-mobile.mp4" type="video/mp4" media="(max-width: 640px)">
-      <source src="assets/video/lower-text-wallpaper.mp4" type="video/mp4">
-    </video>
-    <div class="site-page-wallpaper-overlay"></div>
-  </div>
-
+<body class="portfolio-page">
+  <a class="skip-link" href="#home">Přejít k obsahu</a>
   <header class="site-header" id="top">
-    <a class="brand" href="#home" aria-label="Nikolaj Dev home">
+    <a class="brand" href="#home" aria-label="Nikolaj Dev: úvod">
       <span class="brand-mark">N/</span>
       <span>Nikolaj Dev</span>
     </a>
@@ -44,13 +26,14 @@
       <a href="#process">Postup</a>
       <a href="#contacts">Kontakt</a>
     </nav>
+    <a class="language-link" href="https://nikolay123d.github.io/nikolaj-dev-landing/" hreflang="ru" lang="ru">Русский</a>
     <button class="header-cta" type="button" data-open-lead data-sale-source="header_sale">Sleva -50 %</button>
     <button class="menu-toggle" type="button" aria-label="Otevřít menu" aria-expanded="false" aria-controls="mobileMenu">
       <span></span><span></span><span></span>
     </button>
   </header>
 
-  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobilní navigace">
+  <nav class="mobile-menu" id="mobileMenu" hidden aria-label="Mobilní navigace">
     <a href="#home">Úvod</a>
     <a href="#catalog">Katalog</a>
     <a href="#services">Služby</a>
@@ -61,49 +44,38 @@
     <button class="mobile-cta" type="button" data-open-lead data-sale-source="mobile_menu_sale">Získat slevu</button>
   </nav>
 
-  <div class="sale-side-ribbon sale-side-left" aria-hidden="true">
-    <span>AKCE -50 %</span>
-    <strong data-sale-countdown>03:00:00</strong>
-  </div>
-  <div class="sale-side-ribbon sale-side-right" aria-hidden="true">
-    <span>od 5 000 Kč</span>
-    <strong>SALE50</strong>
-  </div>
-
   <main>
     <section class="hero hero-video-first" id="home">
-      <div class="hero-video-stage" aria-label="Nikolaj Dev video intro">
-        <img class="hero-poster" src="assets/img/hero-business-poster.jpg" alt="" aria-hidden="true" loading="eager" decoding="sync">
-        <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/img/hero-business-poster.jpg" aria-hidden="true">
-          <source src="assets/videos/hero-business.mp4" type="video/mp4">
-        </video>
+      <div class="hero-video-stage" id="heroMedia" aria-hidden="true">
+        <img class="hero-poster" src="assets/img/hero-business-poster.jpg" alt="" aria-hidden="true" loading="eager" decoding="async" fetchpriority="high">
+        <video class="hero-video" muted loop playsinline preload="none" poster="assets/img/hero-business-poster.jpg" data-src="assets/videos/hero-business.mp4" aria-hidden="true"></video>
       </div>
       <div class="hero-content-band">
         <div class="hero-copy-overlay" aria-hidden="true"></div>
         <div class="page-shell hero-grid">
         <div class="hero-copy">
           <p class="eyebrow">Weby / landing pages / MVP / audit</p>
+          <h1>Weby a landing pages<br class="hero-break"> pro váš byznys</h1>
+          <p class="hero-sub">Tvořím weby pro malé firmy, služby a osobní značky. Vyberte si hotovou šablonu nebo popište vlastní zadání. Web přizpůsobím vašemu podnikání a připojím poptávkový formulář.</p>
+          <div class="hero-actions">
+            <button class="btn primary" type="button" data-open-lead data-sale-source="hero_sale_primary">Poptat web</button>
+            <a class="btn ghost" href="#catalog">Zobrazit šablony</a>
+          </div>
+          <div class="hero-contact-links" aria-label="Další kontaktní možnosti">
+            <a class="hero-contact-link" href="https://www.facebook.com/share/1D8igDrmuT/" target="_blank" rel="noopener" data-source-cta="hero_facebook_primary">Napsat na Facebook</a>
+            <a class="hero-contact-link" href="https://t.me/pracehub" target="_blank" rel="noopener">Telegram</a>
+          </div>
           <div class="sale-hero-badge sale-hero-block">
             <span>-50%</span>
             <strong>Startovací sleva 50 %</strong>
             <small>Web podle demo šablony od 5 000 Kč místo 10 000 Kč. Cena platí 3 hodiny od otevření stránky. Čas do konce nabídky: <b data-sale-countdown>03:00:00</b></small>
-          </div>
-          <h1>Weby a landing pages<br>pro váš byznys</h1>
-          <p class="hero-sub">Tvořím moderní weby pro služby, lokální podnikání a osobní značky. Začneme z hotové demo šablony, upravíme ji pro váš byznys a získáte stránku, která sbírá poptávky.</p>
-          <div class="hero-actions">
-            <a class="btn primary" href="#catalog">Zobrazit šablony</a>
-            <a class="btn facebook" href="https://www.facebook.com/share/1D8igDrmuT/" target="_blank" rel="noopener" data-source-cta="hero_facebook_primary">Napsat na Facebook</a>
-            <button class="btn dark" type="button" data-open-lead data-sale-source="hero_sale_primary">Získat slevu -50 %</button>
-            <a class="btn ghost" href="https://t.me/pracehub" target="_blank" rel="noopener">Telegram</a>
           </div>
           <div class="trust-row" aria-label="Výhody">
             <span>Živé demo šablony</span>
             <span>Mobilní verze</span>
             <span>Formulář na e-mail</span>
             <span>Pomoc se zveřejněním</span>
-            <span>Praha / vzdáleně</span>
-            <span>Facebook / Messenger</span>
-            <span>Akce od 5 000 Kč</span>
+            <span>Online po celé ČR</span>
           </div>
         </div>
         <aside class="hero-showcase" aria-label="Rychlý přehled">
@@ -112,12 +84,6 @@
             <strong>v akci od 5 000 Kč / ≈200 €</strong>
           </div>
           <div class="hero-demo-stack">
-            <a class="hero-demo-card is-corporate" href="https://nikolay123d.github.io/arakera-premium-demo/" target="_blank" rel="noopener">
-              <img src="assets/images/arakera/arakera-preview.jpg" alt="ARAKERA Group corporate demo">
-              <span>Top demo</span>
-              <strong>ARAKERA Group</strong>
-              <small>Corporate / projektový hub</small>
-            </a>
             <a class="hero-demo-card is-featured" href="demos/bakery-cafe/index.html">
               <img src="assets/images/bakery-cafe/hero-bakery.jpg" alt="Demo web pro pekařství / kavárnu">
               <span>New</span>
@@ -139,8 +105,9 @@
           </div>
           <div class="hero-showcase-actions">
             <a class="btn primary" href="#catalog">Všechny šablony</a>
-            <button class="btn ghost" type="button" data-open-lead data-sale-source="hero_showcase_sale">Objednat se slevou</button>
+            <button class="btn ghost" type="button" data-open-lead data-sale-source="hero_showcase_sale">Poslat poptávku</button>
           </div>
+          <button type="button" class="hero-video-toggle" aria-pressed="false" aria-controls="heroMedia" data-play="Přehrát video" data-pause="Pozastavit video"><span aria-hidden="true">▶</span> <span data-video-label>Přehrát video</span></button>
         </aside>
         </div>
       </div>
@@ -293,14 +260,14 @@
       <div class="page-shell">
         <div class="section-head">
           <p class="eyebrow">Jak probíhá práce</p>
-          <h2>Jasný postup bez chaosu</h2>
+          <h2>Od poptávky ke spuštění webu</h2>
         </div>
         <div class="process-grid">
-          <article><span>01</span><h3>Vyberete šablonu nebo popíšete zadání</h3><p>Můžete poslat příklad, vybrat kategorii z katalogu nebo stručně popsat byznys.</p></article>
-          <article><span>02</span><h3>Upřesním detaily</h3><p>Podívám se na cíl webu, materiály, termín, rozpočet a co je potřeba připravit jako první.</p></article>
-          <article><span>03</span><h3>Připravím strukturu a upravím web</h3><p>Přizpůsobím obsah vašemu byznysu: nabídku, služby, důvěryhodné bloky, formuláře a CTA.</p></article>
-          <article><span>04</span><h3>Zkontrolujete a pošlete připomínky</h3><p>Ukážu funkční verzi a doladím texty, vizuál, tlačítka i mobilní detaily.</p></article>
-          <article><span>05</span><h3>Zveřejníme web</h3><p>Po potvrzení připravím zveřejnění a zkontroluji, že formulář a odkazy fungují.</p></article>
+          <article><span>01</span><h3>Pošlete poptávku</h3><p>Stručně popište zadání. Pokud máte příklad nebo hotové podklady, přiložte je.</p></article>
+          <article><span>02</span><h3>Upřesníme zadání</h3><p>Probereme cíl webu, potřebné stránky a kontakt se zákazníky.</p></article>
+          <article><span>03</span><h3>Dostanete nabídku</h3><p>Navrhnu rozsah, termín a cenu. Poptávka vás k ničemu nezavazuje.</p></article>
+          <article><span>04</span><h3>Dohodneme se na smlouvě</h3><p>Pokud vám nabídka vyhovuje, uzavřeme smlouvu. Případná záloha se platí až po podpisu a podle jejích podmínek.</p></article>
+          <article><span>05</span><h3>Web zkontrolujeme a spustíme</h3><p>Ukážu funkční verzi, zapracuji domluvené úpravy a web zveřejním po vašem potvrzení.</p></article>
         </div>
         <div class="section-cta-row">
           <button class="btn primary" type="button" data-open-lead data-sale-source="process_section_sale">Nechat poptávku v akci</button>
@@ -360,7 +327,6 @@
           <button class="btn dark" type="button" data-open-pricing>Zobrazit podrobnosti</button>
           <div class="ambient-video-card compact" aria-hidden="true">
             <img src="assets/img/portfolio-hero-poster.jpg" alt="" loading="lazy">
-            <video class="ambient-video" muted loop playsinline preload="none" poster="assets/img/portfolio-hero-poster.jpg" data-src="assets/videos/portfolio-hero-tech.mp4"></video>
           </div>
         </div>
       </div>
@@ -405,7 +371,7 @@
           <h2>Můžete si podržet cenu -50 %</h2>
           <p>Vyberte hotovou demo šablonu, pošlete poptávku a zvolte balíček START / PLUS / PRO. Pokud zadání odpovídá hotové struktuře, upravím web pro váš byznys za akční cenu.</p>
           <div class="sale-campaign-timer">Čas do konce nabídky: <strong data-sale-countdown>03:00:00</strong></div>
-          <button class="btn primary" type="button" data-open-lead data-sale-source="sale_campaign_section">Získat slevu -50 %</button>
+          <button class="btn primary" type="button" data-open-lead data-sale-source="sale_campaign_section">Poptat web</button>
         </div>
         <div class="sale-campaign-card">
           <span>-50%</span>
@@ -456,7 +422,6 @@
         <div class="contact-panel">
           <div class="ambient-video-card contact-video" aria-hidden="true">
             <img src="assets/img/portfolio-hero-poster.jpg" alt="" loading="lazy">
-            <video class="ambient-video" muted loop playsinline preload="none" poster="assets/img/portfolio-hero-poster.jpg" data-src="assets/videos/portfolio-hero-tech.mp4"></video>
           </div>
           <strong>Rychlá poptávka</strong>
           <p>Otevřete formulář, vyberte typ projektu a odešlete poptávku.</p>
@@ -495,8 +460,8 @@
     </div>
   </footer>
 
-  <script src="assets/js/site-categories.js?v=cz-tedition-card-1"></script>
-  <script src="assets/js/app.js?v=cz-tedition-card-1"></script>
+  <script src="assets/js/site-categories.js?v=portfolio-mobile-20261203-1"></script>
+  <script src="assets/js/app.js?v=portfolio-mobile-20261203-1"></script>
   <script src="assets/js/web3forms-submit.js?v=web3forms-1"></script>
 </body>
 </html>

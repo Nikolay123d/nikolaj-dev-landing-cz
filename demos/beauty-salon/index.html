@@ -264,13 +264,14 @@
       .bottom-nav { display: grid; }
     }
   </style>
+  <link rel="stylesheet" href="../shared/demo-standalone.css?v=mobile-20261203">
 </head>
-<body>
+<body class="nd-salon">
   <div class="demo-bar">
     <span>DEMO šablona salonu</span>
-    <span>·</span>
+    <span class="nd-bar-separator" aria-hidden="true">·</span>
     <a href="../../index.html#catalog">← Zpět</a>
-    <span>·</span>
+    <span class="nd-bar-separator" aria-hidden="true">·</span>
     <a class="order" href="#booking">Objednat podobný web</a>
   </div>
 
@@ -294,7 +295,7 @@
     <section class="hero">
       <div class="hero-media" aria-hidden="true">
         <img src="../../assets/images/beauty-salon/hero-salon.jpg" alt="">
-        <video class="hero-video" muted loop playsinline preload="metadata" poster="../../assets/images/beauty-salon/hero-salon.jpg">
+        <video class="hero-video" muted loop playsinline preload="none" poster="../../assets/images/beauty-salon/hero-salon.jpg">
           <source src="../../assets/videos/beauty-salon/hero-glow.mp4" type="video/mp4">
         </video>
       </div>
@@ -563,7 +564,7 @@
       }
     });
 
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce), (max-width: 640px)").matches || navigator.connection?.saveData;
     const inAppBrowser = /FBAN|FBAV|FB_IAB|Instagram|Messenger/i.test(navigator.userAgent || "");
 
     document.querySelectorAll(".hero-video").forEach((video) => {

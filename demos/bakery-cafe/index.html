@@ -444,8 +444,9 @@
       .btn { transition: none; }
     }
   </style>
+  <link rel="stylesheet" href="../shared/demo-standalone.css?v=mobile-20261203">
 </head>
-<body>
+<body class="nd-bakery">
   <div class="demo-bar">
     <span>DEMO-ŠABLONA PRO PEKÁRNU / KAVÁRNU</span>
     <a href="../../index.html#catalog">← Zpět</a>
@@ -469,7 +470,7 @@
   <main id="top">
     <section class="hero">
       <img class="hero-poster" src="../../assets/images/bakery-cafe/hero-bakery.jpg" alt="" aria-hidden="true" loading="eager" decoding="async">
-      <video class="hero-video" muted loop playsinline preload="metadata" poster="../../assets/images/bakery-cafe/hero-bakery.jpg" aria-hidden="true">
+      <video class="hero-video" muted loop playsinline preload="none" poster="../../assets/images/bakery-cafe/hero-bakery.jpg" aria-hidden="true">
         <source src="../../assets/videos/bakery-cafe/hero-pastry.webm" type="video/webm">
       </video>
       <div class="shell hero-content">
@@ -755,7 +756,7 @@
   </nav>
 
   <script>
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce), (max-width: 640px)").matches || navigator.connection?.saveData;
 
     document.querySelectorAll(".hero-video").forEach((video) => {
       if (reducedMotion) return;

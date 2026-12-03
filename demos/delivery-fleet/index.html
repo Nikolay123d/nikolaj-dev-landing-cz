@@ -280,8 +280,9 @@
       .bottom-nav { display: grid; }
     }
   </style>
+  <link rel="stylesheet" href="../shared/demo-standalone.css?v=mobile-20261203">
 </head>
-<body>
+<body class="nd-fleet">
   <div class="demo-bar">
     <span>DEMO šablona doručení</span>
     <a href="../../index.html#catalog">← Zpět do portfolia</a>
@@ -308,7 +309,7 @@
   <main id="top">
     <section class="hero">
       <img class="hero-poster" src="../../assets/images/delivery-fleet/courier-handoff.jpg" alt="" aria-hidden="true" loading="eager" decoding="async">
-      <video class="hero-video" muted loop playsinline preload="metadata" poster="../../assets/images/delivery-fleet/courier-handoff.jpg" aria-hidden="true">
+      <video class="hero-video" muted loop playsinline preload="none" poster="../../assets/images/delivery-fleet/courier-handoff.jpg" aria-hidden="true">
         <source src="../../assets/videos/delivery-fleet/dispatch-motion.mp4" type="video/mp4">
       </video>
       <div class="shell hero-content">
@@ -600,7 +601,7 @@
   </footer>
 
   <script>
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce), (max-width: 640px)").matches || navigator.connection?.saveData;
     const inAppBrowser = /FBAN|FBAV|FB_IAB|Instagram|Messenger/i.test(navigator.userAgent || "");
 
     function startVideo(video) {

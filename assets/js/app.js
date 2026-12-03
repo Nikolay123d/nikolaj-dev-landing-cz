@@ -285,7 +285,6 @@ const floatingCta = document.querySelector("#floatingCta");
 const closeFloatingCta = document.querySelector("#closeFloatingCta");
 const toast = document.querySelector("#toast");
 const FACEBOOK_URL = "https://www.facebook.com/share/1D8igDrmuT/";
-const PRELOADER_KEY = "nikolaj_preloader_seen";
 const CONTACT_POPUP_CLOSED_KEY = "nikolaj_contact_popup_closed";
 const SALE50_ENABLED = true;
 const SALE50_DURATION_HOURS = 3;
@@ -476,21 +475,39 @@ function showToast(message) {
   window.setTimeout(() => toast.classList.remove("show"), 3200);
 }
 
-function closeMenu() {
+const header = document.querySelector(".site-header");
+function closeMenu(returnFocus = false) {
+  if (mobileMenu.hidden) return;
+  mobileMenu.hidden = true;
   mobileMenu.classList.remove("open");
   menuToggle.setAttribute("aria-expanded", "false");
+  if (returnFocus) menuToggle.focus();
 }
 
 menuToggle.addEventListener("click", () => {
-  const isOpen = mobileMenu.classList.toggle("open");
-  menuToggle.setAttribute("aria-expanded", String(isOpen));
+  if (!mobileMenu.hidden) return closeMenu();
+  mobileMenu.hidden = false;
+  mobileMenu.classList.add("open");
+  menuToggle.setAttribute("aria-expanded", "true");
 });
 
 mobileMenu.addEventListener("click", (event) => {
   if (event.target.closest("a,button")) closeMenu();
 });
 
+document.addEventListener("click", (event) => {
+  if (!mobileMenu.hidden && !mobileMenu.contains(event.target) && !header.contains(event.target)) closeMenu();
+});
+window.matchMedia("(min-width: 1081px)").addEventListener("change", (event) => {
+  if (event.matches) closeMenu();
+});
+
+let modalFocusReturn = null;
 function openModal(type, payload) {
+  if (!appModal.classList.contains("open")) {
+    const active = document.activeElement;
+    modalFocusReturn = mobileMenu.contains(active) ? menuToggle : active;
+  }
   const builders = {
     preview: buildPreviewModal,
     details: buildDetailsModal,
@@ -506,6 +523,7 @@ function openModal(type, payload) {
   document.body.style.overflow = "hidden";
   bindModalActions();
   updateSaleCountdowns();
+  appModal.querySelector(".modal-close").focus({ preventScroll: true });
 }
 
 function normalizeLeadPayload(payload) {
@@ -563,11 +581,14 @@ function leadPackagePayload(plan, template = "", sale = false, sourceCta = "pack
 }
 
 function closeModal() {
+  if (!appModal.classList.contains("open")) return;
   appModal.classList.remove("open");
   appModal.classList.remove("demo-open");
   appModal.setAttribute("aria-hidden", "true");
   document.body.style.overflow = "";
   modalContent.innerHTML = "";
+  if (modalFocusReturn?.isConnected && modalFocusReturn !== document.body) modalFocusReturn.focus({ preventScroll: true });
+  modalFocusReturn = null;
 }
 
 function featureList(items) {
@@ -1097,7 +1118,7 @@ function renderProjects(filter = "all") {
     const isExternalDemo = project.externalDemo || project.demoUrl?.startsWith("http");
     return `
     <article class="project-card ${project.highlight ? `project-card--${project.highlight}` : ""}" data-card="${project.id}">
-      <img src="${project.image}" alt="${project.title} preview">
+      <img src="${project.image}" alt="${project.title} preview" loading="lazy" decoding="async">
       <div class="project-body">
         <span class="project-label">${project.label}</span>
         ${saleActive ? `<span class="sale-card-badge">-50 % dnes · od 5 000 Kč</span>` : ""}
@@ -1188,68 +1209,50 @@ document.querySelectorAll("[data-close-modal]").forEach((item) => item.addEventL
 
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
-    closeMenu();
-    closeModal();
+    if (appModal.classList.contains("open")) closeModal();
+    else closeMenu(true);
+    return;
+  }
+  if (event.key === "Tab" && appModal.classList.contains("open")) {
+    const focusable = [...appModal.querySelectorAll("a[href], button, iframe, input:not([type=hidden]), select, textarea, [tabindex]:not([tabindex='-1'])")]
+      .filter((element) => !element.disabled && element.getClientRects().length);
+    if (!focusable.length) return;
+    const [first, last] = [focusable[0], focusable[focusable.length - 1]];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
   }
 });
 
-function setupPreloader() {
-  const preloader = document.querySelector("#sitePreloader");
-  if (!preloader) return;
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const seen = sessionStorage.getItem(PRELOADER_KEY) === "1";
-  const hide = () => {
-    preloader.classList.add("is-hidden");
-    document.documentElement.classList.remove("preloader-active");
-    window.setTimeout(() => preloader.remove(), 520);
+const videoToggle = document.querySelector(".hero-video-toggle");
+const heroVideo = document.querySelector(".hero-video");
+if (videoToggle && heroVideo) {
+  const buttonLabel = videoToggle.querySelector("[data-video-label]");
+  const updateVideoControl = (playing) => {
+    videoToggle.setAttribute("aria-pressed", String(playing));
+    buttonLabel.textContent = playing ? videoToggle.dataset.pause : videoToggle.dataset.play;
+    videoToggle.firstElementChild.textContent = playing ? "Ⅱ" : "▶";
+    heroVideo.classList.toggle("is-ready", playing);
   };
-  document.querySelectorAll(".hero-video, .hero-copy-video, .site-wallpaper-video").forEach((video) => {
-    try { video.load(); } catch (error) {}
+  heroVideo.addEventListener("playing", () => updateVideoControl(true));
+  heroVideo.addEventListener("pause", () => updateVideoControl(false));
+  heroVideo.addEventListener("error", () => updateVideoControl(false));
+  videoToggle.addEventListener("click", async () => {
+    if (!heroVideo.paused) {
+      heroVideo.pause();
+      return;
+    }
+    if (!heroVideo.getAttribute("src")) heroVideo.src = heroVideo.dataset.src;
+    try { await heroVideo.play(); } catch { updateVideoControl(false); }
   });
-  if (seen || reducedMotion) {
-    hide();
-    return;
-  }
-  sessionStorage.setItem(PRELOADER_KEY, "1");
-  document.documentElement.classList.add("preloader-active");
-  window.setTimeout(hide, 1650);
-  window.setTimeout(hide, 2200);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) heroVideo.pause();
+  });
 }
-
-document.querySelectorAll(".hero-video, .hero-copy-video, .site-wallpaper-video").forEach((video) => {
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reducedMotion) {
-    video.classList.add("is-disabled");
-    video.pause();
-    return;
-  }
-  video.muted = true;
-  video.defaultMuted = true;
-  video.setAttribute("muted", "");
-  video.setAttribute("playsinline", "");
-
-  const startVideo = () => {
-    if (video.dataset.started === "1") return;
-    video.dataset.started = "1";
-    const reveal = () => {
-      video.classList.add("is-ready");
-    };
-    if (video.readyState >= 2) reveal();
-    video.addEventListener("loadeddata", reveal, { once: true });
-    video.addEventListener("canplay", reveal, { once: true });
-    video.addEventListener("playing", reveal, { once: true });
-    try { video.load(); } catch (error) {}
-    video.play().catch(() => {
-      video.classList.remove("is-ready");
-    });
-  };
-
-  if ("requestIdleCallback" in window) {
-    window.requestIdleCallback(startVideo, { timeout: 1800 });
-  } else {
-    window.setTimeout(startVideo, 900);
-  }
-});
 
 function openContactPopupLead(kind = "demo_match") {
   const startPlan = pricingPlans.find((item) => item.key === "Start");
@@ -1334,6 +1337,7 @@ function showContactPopup(source = "scroll50_popup") {
 }
 
 function maybeShowContactPopup() {
+  if (window.matchMedia("(max-width: 760px)").matches) return;
   const scrollable = document.documentElement.scrollHeight - window.innerHeight;
   if (scrollable <= 0) return false;
   const progress = window.scrollY / scrollable;
@@ -1341,53 +1345,11 @@ function maybeShowContactPopup() {
   return false;
 }
 
-document.querySelectorAll(".ambient-video").forEach((video) => {
-  const src = video.dataset.src;
-  const userAgent = navigator.userAgent || "";
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const inAppBrowser = /FBAN|FBAV|FB_IAB|Instagram|Messenger/i.test(userAgent);
-  if (!src || reducedMotion || inAppBrowser || !("IntersectionObserver" in window)) {
-    video.classList.add("is-disabled");
-    return;
-  }
-
-  let loaded = false;
-  const loadVideo = () => {
-    if (loaded) return;
-    loaded = true;
-    const source = document.createElement("source");
-    source.src = src;
-    source.type = "video/mp4";
-    video.appendChild(source);
-    video.addEventListener("canplay", () => {
-      video.classList.add("is-ready");
-      video.play().catch(() => {});
-    }, { once: true });
-    video.load();
-  };
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        loadVideo();
-        video.play().catch(() => {});
-      } else {
-        video.pause();
-      }
-    });
-  }, { rootMargin: "420px 0px", threshold: 0.08 });
-
-  observer.observe(video);
-});
-
 window.addEventListener("scroll", () => {
   const hero = document.querySelector(".hero");
   const heroHeight = hero ? hero.offsetHeight : window.innerHeight;
-  const videoStage = document.querySelector(".hero-video-stage");
-  const videoHeight = videoStage ? videoStage.offsetHeight : 0;
-  document.documentElement.classList.toggle("side-ribbons-visible", window.scrollY > Math.max(videoHeight - 80, 260));
   if (!ctaClosed) {
-    const shouldShow = window.scrollY > Math.max(heroHeight + 80, 1400);
+    const shouldShow = !window.matchMedia("(max-width: 760px)").matches && window.scrollY > Math.max(heroHeight + 80, 1400);
     floatingCta.classList.toggle("visible", shouldShow);
   }
 }, { passive: true });
@@ -1403,7 +1365,6 @@ closeFloatingCta.addEventListener("click", () => {
   floatingCta.classList.remove("visible");
 });
 
-setupPreloader();
 renderServices();
 renderCategories();
 renderProjects();

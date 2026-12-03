@@ -83,13 +83,14 @@ footer{padding:34px 0;background:var(--espresso);color:rgba(255,255,255,.68)}foo
 @media(max-width:900px){.nav-links{display:none}.split,.location-card,.final-card{grid-template-columns:1fr}.info-grid,.feature-grid,.dish-grid,.special-grid,.trust-grid,.faq-grid,.template-pricing-grid{grid-template-columns:repeat(2,1fr)}.gallery{grid-template-columns:1fr 1fr}.gallery img:first-child{grid-column:1/-1;height:340px}.menu-board{grid-template-columns:1fr}}
 @media(max-width:640px){body{padding-bottom:82px}.demo-bar{justify-content:flex-start;overflow-x:auto;white-space:nowrap;min-height:34px;font-size:11px}.demo-bar .hide-sm{display:none}.site-nav{top:34px}.nav-inner{height:58px}.brand{font-size:23px}.hero{min-height:calc(100svh - 34px)}.hero-content{padding:94px 0 92px}.hero p{font-size:16px}.hero-actions .btn{width:100%}.info-strip{margin-top:0}.info-grid,.feature-grid,.dish-grid,.special-grid,.trust-grid,.faq-grid,.field-row,.template-pricing-grid{grid-template-columns:1fr}.section{padding:58px 0}.section-head{display:block}.media-card{min-height:300px}.gallery{grid-template-columns:1fr}.gallery img,.gallery img:first-child{height:260px}.final-actions{min-width:0}.bottom-nav{display:grid}}
 </style>
+  <link rel="stylesheet" href="../shared/demo-standalone.css?v=mobile-20261203">
 </head>
-<body>
+<body class="nd-bistro">
   <div class="demo-bar">
     <span>DEMO šablona restaurace</span>
-    <span class="hide-sm">·</span>
+    <span class="nd-bar-separator" aria-hidden="true">·</span>
     <a href="../../index.html#catalog">← Zpět</a>
-    <span>·</span>
+    <span class="nd-bar-separator" aria-hidden="true">·</span>
     <a class="order" href="#booking">Objednat podobný web</a>
   </div>
 
@@ -110,7 +111,7 @@ footer{padding:34px 0;background:var(--espresso);color:rgba(255,255,255,.68)}foo
     <section class="hero">
       <div class="hero-media" aria-hidden="true">
         <img src="../../assets/images/restaurant-cafe/hero-food.jpg" alt="">
-        <video class="hero-video" muted loop playsinline preload="metadata" poster="../../assets/images/restaurant-cafe/hero-food.jpg">
+        <video class="hero-video" muted loop playsinline preload="none" poster="../../assets/images/restaurant-cafe/hero-food.jpg">
           <source src="../../assets/videos/restaurant-cafe/hero-charring.webm" type="video/webm">
         </video>
       </div>
@@ -347,7 +348,7 @@ footer{padding:34px 0;background:var(--espresso);color:rgba(255,255,255,.68)}foo
   </footer>
   <script>
     (() => {
-      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce), (max-width: 640px)").matches || navigator.connection?.saveData;
       const ua = navigator.userAgent || "";
       const inAppBrowser = /FBAN|FBAV|Instagram|Messenger/i.test(ua);
 
