@@ -1,0 +1,65 @@
+html.nd-sp-open{overflow:hidden}
+.nd-sp-trigger,.nd-sp-dialog,.nd-sp-dialog *{box-sizing:border-box}
+button.nd-sp-trigger{
+  position:fixed; z-index:999; inset:auto auto max(15px,calc(env(safe-area-inset-bottom) + 12px)) max(8px,env(safe-area-inset-left));
+  display:grid;place-items:center; width:45px;height:45px;min-width:44px;min-height:44px;
+  margin:0;padding:0;border:1px solid #9cadca;border-radius:12px;
+  background:#132a46;color:#fff;box-shadow:0 6px 21px #0e223c42;cursor:pointer;line-height:1;
+  -webkit-tap-highlight-color:transparent
+}
+button.nd-sp-trigger:hover{background:#234772;color:#fff}
+.nd-sp-trigger svg,.nd-sp-dialog svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;flex:none}
+dialog.nd-sp-dialog{
+  --nd-sp-ink:#102740;--nd-sp-sub:#50627a;--nd-sp-line:#dce5ef;
+  position:fixed;inset:0 auto 0 0;margin:0;padding:0;
+  display:none;min-width:0;width:min(342px,calc(100vw - 27px));max-width:none;
+  height:100vh;height:100dvh;max-height:none;overflow:hidden;
+  color:var(--nd-sp-ink);background:#fff;border:0;border-inline-end:1px solid var(--nd-sp-line);
+  border-radius:0 19px 19px 0;box-shadow:12px 0 48px #091a3a47;
+  text-align:left;font:15px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif
+}
+dialog.nd-sp-dialog[open]{display:block;animation:nd-sp-slide .24s cubic-bezier(.15,.77,.24,1) both}
+dialog.nd-sp-dialog::backdrop{background:#0b1c3691}
+.nd-sp-dialog .nd-sp-inner{
+  display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%;margin:0;
+  padding:max(15px,env(safe-area-inset-top)) 0 max(12px,env(safe-area-inset-bottom));
+}
+.nd-sp-dialog .nd-sp-head{
+  position:static;inset:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  width:100%;margin:0;padding:7px 16px 13px;background:#fff;border:0;border-bottom:1px solid var(--nd-sp-line)
+}
+.nd-sp-dialog .nd-sp-head h2{
+  flex:1;margin:0;color:var(--nd-sp-ink);font:800 clamp(19px,5vw,25px)/1.16 system-ui,sans-serif;
+  letter-spacing:-.04em;text-transform:none;text-align:left
+}
+.nd-sp-dialog button.nd-sp-close{
+  display:grid;place-items:center;min-height:44px;min-width:44px;width:44px;height:44px;
+  margin:0;padding:0;background:#f0f4f9;color:var(--nd-sp-ink);border:1px solid var(--nd-sp-line);border-radius:11px;cursor:pointer
+}
+.nd-sp-dialog button.nd-sp-close:hover{background:#e2ebf5;color:var(--nd-sp-ink)}
+.nd-sp-dialog .nd-sp-main{margin:0;padding:15px 16px;min-height:0;overflow:auto;overscroll-behavior:contain}
+.nd-sp-dialog .nd-sp-kicker{
+  margin:0 0 9px;padding:0;color:var(--nd-sp-sub);
+  font:750 11px/1.3 system-ui,sans-serif;letter-spacing:.085em;text-transform:uppercase
+}
+.nd-sp-dialog .nd-sp-nav,.nd-sp-dialog .nd-sp-list{
+  position:static;display:block;width:100%;min-width:0;padding:0;margin:0;background:transparent;border:0;box-shadow:none
+}
+.nd-sp-dialog .nd-sp-list{list-style:none;margin:0;padding:0}
+.nd-sp-dialog .nd-sp-list li{margin:0;padding:0;border:0;list-style:none}
+.nd-sp-dialog :is(a.nd-sp-link,a.nd-sp-catalog){
+  position:static;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  min-height:46px;width:100%;margin:0;padding:8px 11px;color:var(--nd-sp-ink);background:transparent;
+  border:1px solid transparent;border-radius:9px;font:700 14px/1.3 system-ui,sans-serif;
+  text-decoration:none;text-transform:none;white-space:normal;overflow-wrap:anywhere;box-shadow:none
+}
+.nd-sp-dialog a.nd-sp-link:hover{background:#edf4fb;color:var(--nd-sp-ink)}
+.nd-sp-dialog a.nd-sp-link svg{color:#56719a;width:17px}
+.nd-sp-dialog .nd-sp-foot{border-top:1px solid var(--nd-sp-line);padding:11px 16px 0;margin:0;background:#fff}
+.nd-sp-dialog a.nd-sp-catalog{background:#132a46;border-color:#132a46;color:white}
+.nd-sp-dialog a.nd-sp-catalog:hover{background:#234772;color:#fff}
+button.nd-sp-trigger:focus-visible,.nd-sp-dialog :is(button,a):focus-visible{outline:2px solid #b05b0a;outline-offset:3px}
+@keyframes nd-sp-slide{from{transform:translateX(-104%)}to{transform:translateX(0)}}
+@media(min-width:850px){button.nd-sp-trigger{inset:auto auto 28px max(16px,env(safe-area-inset-left));width:49px;height:49px}}
+@media(prefers-reduced-motion:reduce){dialog.nd-sp-dialog[open]{animation:none}}
+@media(max-width:849px){body:has(.bottom-nav) button.nd-sp-trigger{bottom:max(78px,calc(env(safe-area-inset-bottom) + 72px))}}

@@ -79,20 +79,3 @@ form.addEventListener("submit", event => {
 form.addEventListener("input", () => { status.hidden = true; });
 
 form.querySelector("fieldset").disabled = false;
-
-const video = document.querySelector("#estate-video");
-const videoToggle = document.querySelector(".hero-video-toggle");
-videoToggle.hidden = false;
-videoToggle.addEventListener("click", () => {
-  const opening = video.hidden;
-  videoToggle.setAttribute("aria-expanded", String(opening));
-  videoToggle.textContent = opening ? videoToggle.dataset.closeLabel : videoToggle.dataset.openLabel;
-  if (opening) {
-    if (!video.hasAttribute("src")) video.src = video.dataset.src;
-    video.hidden = false;
-    video.play().catch(() => { /* Keep explicit playback controls available. */ });
-  } else {
-    video.pause();
-    video.hidden = true;
-  }
-});

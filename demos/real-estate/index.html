@@ -5,7 +5,11 @@
   <meta name="description" content="Ukázkové nabídky. Ceny, snímky a parametry slouží jako příklady a nepatří ke skutečným inzerátům.">
   <title>Nemovitosti v Praze · EstatePoint · Demo</title>
   <link rel="stylesheet" href="estate-market.css?v=1">
-  <script defer src="estate-market.js?v=1"></script>
+  <script defer src="estate-market.js?v=2"></script>
+<link rel="stylesheet" href="../shared/nd-hero-motion.css?v=1">
+<script defer src="../shared/nd-hero-motion.js?v=1"></script>
+<link rel="stylesheet" href="../shared/nd-side-panel.css?v=1">
+<script defer src="../shared/nd-side-panel.js?v=1"></script>
 </head>
 <body>
   <a class="skip" href="#main">Přejít na hlavní obsah</a>
@@ -15,12 +19,11 @@
     <details class="head-phone"><summary>Menu <span aria-hidden="true">⌄</span></summary><nav aria-label="Menu"><a href="#listings">Nabídka</a><a href="#services">Služby</a><a href="#lead">Kontakt</a></nav></details>
   </div></header>
   <main id="main">
-    <section class="hero" aria-labelledby="estate-title"><div class="hero-shell">
+    <section class="hero nd-motion-hero nd-motion-estate" aria-labelledby="estate-title"><div class="nd-motion-layer" aria-hidden="true"><img src="hero-still.webp" alt="" fetchpriority="high" decoding="async"><video data-src="hero-loop.mp4" poster="hero-still.webp" autoplay muted loop playsinline preload="none" disablepictureinpicture tabindex="-1"></video></div><button class="nd-motion-toggle" type="button" data-play="Přehrát video" data-pause="Pozastavit video" hidden>Přehrát video</button><div class="hero-shell">
       <div class="hero-copy"><span class="demo-label">Demo realitní kanceláře</span><h1 id="estate-title">Nemovitosti v Praze</h1><p>Vyberte lokalitu, porovnejte byty a domy, otevřete si detail a vyzkoušejte rezervaci prohlídky.</p>
         <div class="hero-actions"><a class="btn btn-light" href="#listings">Prohlédnout nabídku <span aria-hidden="true">↓</span></a><a class="btn btn-outline" href="#lead">Konzultace</a></div>
       </div>
-      <figure class="hero-media"><picture><source media="(max-width:760px)" srcset="assets/market/hero-mobile.webp">
-        <img src="assets/market/hero.webp" alt="Praha · rezidenční čtvrti" width="1480" height="1000" fetchpriority="high" decoding="async"></picture><button class="hero-video-toggle" type="button" aria-expanded="false" aria-controls="estate-video" data-open-label="Video nemovitosti" data-close-label="Zavřít video" hidden>Video nemovitosti</button><video id="estate-video" data-src="../../assets/videos/demo-media/real-estate/hero.mp4" aria-label="Video nemovitosti" controls playsinline preload="none" hidden></video><figcaption>Praha · rezidenční čtvrti</figcaption></figure>
+      
     </div></section>
     <section class="section catalog shell" id="listings" aria-labelledby="estate-catalog">
       <div class="section-head"><p class="eyebrow">Přehled nemovitostí</p><h2 id="estate-catalog">Byty a domy</h2><p>Ukázkové nabídky. Ceny, snímky a parametry slouží jako příklady a nepatří ke skutečným inzerátům.</p></div>
