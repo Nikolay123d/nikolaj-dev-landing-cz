@@ -19,3 +19,24 @@ all('[data-group]').forEach(b=>b.onclick=()=>{let k=b.dataset.group;state[k]=Num
 q('#width').oninput=e=>{state.width=Number(e.target.value);draw()};q('#next').onclick=()=>{step(state.step+1);all('[role=tab]')[state.step].focus()};q('#back').onclick=()=>{step(state.step-1);all('[role=tab]')[state.step].focus()};
 q('#reset').onclick=()=>{state.layout=0;state.material=0;state.width=300;q('#width').value=300;all('[data-group]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n==='0'));draw();step(0);q('#t0').focus();};
 step(0);draw();
+
+q('#download-brief').addEventListener('click',()=>{
+ const original=q('#drawing').ownerSVGElement;
+ const plan=original.cloneNode(true);
+ plan.setAttribute('xmlns','http://www.w3.org/2000/svg');
+ plan.setAttribute('viewBox','0 0 660 462');
+ plan.setAttribute('width','660');plan.setAttribute('height','462');
+ plan.removeAttribute('role');plan.removeAttribute('aria-label');
+ const NS='http://www.w3.org/2000/svg';
+ function append(tag,attrs,value) {
+  const x=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>x.setAttribute(k,v));if(value)x.textContent=value;plan.append(x);
+ }
+ append('rect',{x:0,y:350,width:660,height:112,fill:'#f8f6ec'});
+ append('text',{x:20,y:376,fill:'#1b332a','font-family':'system-ui','font-size':16,'font-weight':700},l('FORMA STUDIO · ДЕМО-БРИФ','FORMA STUDIO · DEMO ZADÁNÍ'));
+ append('text',{x:20,y:402,fill:'#1b332a','font-family':'system-ui','font-size':17},q('#snapshot').textContent);
+ append('text',{x:20,y:430,fill:'#33443b','font-family':'system-ui','font-size':13},l('Концепция, не производственный чертёж и не смета.','Koncept, nikoli výrobní výkres ani rozpočet.'));
+ const blob=new Blob([new XMLSerializer().serializeToString(plan)],{type:'image/svg+xml;charset=utf-8'});
+ const uri=URL.createObjectURL(blob), a=Object.assign(document.createElement('a'),{href:uri,download:'forma-demo-kitchen.svg'});
+ a.click();setTimeout(()=>URL.revokeObjectURL(uri),1200);
+ q('#brief-status').textContent=l('Файл подготовлен. Настройки не отправлялись.','Soubor je připraven. Nastavení se neodeslalo.');
+});

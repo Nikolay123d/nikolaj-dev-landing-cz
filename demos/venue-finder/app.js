@@ -80,10 +80,39 @@
     else if(btn.dataset.save){
       const id=btn.dataset.save;
       if(saved.has(id))saved.delete(id);else saved.add(id);
-      stored();render();
+      stored();render(); window.dispatchEvent(new Event("nd-venue-saved"));
       if(modal.open){show(shown);panel.querySelector("[data-save]")?.focus();}
       else grid.querySelector('[data-save="'+id+'"]')?.focus();
     }
+  });
+  const requestForm=document.querySelector("#request-venue-form"), requestStatus=document.querySelector("#venue-request-status"), requestSummary=document.querySelector("#venue-request-summary"), saveRequest=document.querySelector("#venue-request-download");
+  const invalidateRequest=()=>{requestSummary.hidden=true;saveRequest.hidden=true;requestSummary.textContent="";requestStatus.textContent="";};
+  const dateField=requestForm.elements.namedItem("date");
+  const local=new Date();local.setMinutes(local.getMinutes()-local.getTimezoneOffset());dateField.min=local.toISOString().slice(0,10);
+  requestForm.addEventListener("input",invalidateRequest);
+  window.addEventListener("nd-venue-saved",invalidateRequest);
+  requestForm.addEventListener("submit",event=>{
+    event.preventDefault();invalidateRequest();
+    const fav=cards.filter(x=>saved.has(x.id));
+    if(!fav.length){requestStatus.textContent=t("Сохраните хотя бы одну площадку по сердечку.","Nejdřív uložte aspoň jedno místo srdíčkem.");return;}
+    const v=new FormData(requestForm),budget=Number(v.get("budget")), date=v.get("date");
+    const list=fav.filter(x=>x.price<=budget).sort((a,b)=>a.price-b.price);
+    if(!list.length){requestStatus.textContent=t("В избранном нет примеров в этом бюджете. Увеличьте лимит или выберите другие площадки.","V oblíbených nejsou ukázky v daném rozpočtu. Upravte limit nebo výběr.");return;}
+    const humanDate=new Intl.DateTimeFormat(ru?"ru-RU":"cs-CZ").format(new Date(date+"T12:00:00"));
+    const money=new Intl.NumberFormat(ru?"ru-RU":"cs-CZ").format(budget)+" Kč";
+    requestSummary.textContent=[
+      t("Демо-запрос · дата не подтверждена","Demo poptávka · termín nepotvrzen"),
+      t("Желаемая дата: ","Preferovaný termín: ")+humanDate,
+      t("Бюджет: ","Rozpočet: ")+money,"",
+      ...list.map(c=>c.title+" — "+caption(c)+" · "+cap(c)+" · "+price(c)),
+      "",t("Цены условные, запрос никуда не отправлен.","Ceny jsou ukázkové, poptávka nebyla odeslána.")
+    ].join("\n");
+    requestSummary.hidden=false;saveRequest.hidden=false;requestStatus.textContent=t("Готово: ","Hotovo: ")+list.length+"/"+fav.length;
+  });
+  saveRequest.addEventListener("click",()=>{
+    if(!requestSummary.textContent)return;
+    const url=URL.createObjectURL(new Blob([requestSummary.textContent],{type:"text/plain;charset=utf-8"}));
+    const a=Object.assign(document.createElement("a"),{href:url,download:"misto-demo-request.txt"});a.click();setTimeout(()=>URL.revokeObjectURL(url),1200);
   });
   render();
 })();
