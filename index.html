@@ -9,8 +9,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css?v=portfolio-mobile-20261203-1">
+  <link rel="stylesheet" href="assets/css/studio.css?v=20261203-2">
 </head>
-<body class="portfolio-page">
+<body class="portfolio-page studio-refresh">
   <a class="skip-link" href="#home">Přejít k obsahu</a>
   <header class="site-header" id="top">
     <a class="brand" href="#home" aria-label="Nikolaj Dev: úvod">
@@ -47,71 +48,94 @@
   <main>
     <section class="hero hero-video-first" id="home">
       <div class="hero-video-stage" id="heroMedia" aria-hidden="true">
-        <img class="hero-poster" src="assets/img/hero-business-poster.jpg" alt="" aria-hidden="true" loading="eager" decoding="async" fetchpriority="high">
         <video class="hero-video" muted loop playsinline preload="none" poster="assets/img/hero-business-poster.jpg" data-src="assets/videos/hero-business.mp4" aria-hidden="true"></video>
       </div>
       <div class="hero-content-band">
         <div class="hero-copy-overlay" aria-hidden="true"></div>
         <div class="page-shell hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">Weby / landing pages / MVP / audit</p>
-          <h1>Weby a landing pages<br class="hero-break"> pro váš byznys</h1>
-          <p class="hero-sub">Tvořím weby pro malé firmy, služby a osobní značky. Vyberte si hotovou šablonu nebo popište vlastní zadání. Web přizpůsobím vašemu podnikání a připojím poptávkový formulář.</p>
+          <p class="eyebrow">Návrh · Vývoj · Spuštění</p>
+          <h1>Weby pro vaše podnikání</h1>
+          <p class="hero-sub">Vyberte si hotovou šablonu nebo web na míru. Přizpůsobím ho mobilům a připojím poptávkový formulář.</p>
           <div class="hero-actions">
             <button class="btn primary" type="button" data-open-lead data-sale-source="hero_sale_primary">Poptat web</button>
             <a class="btn ghost" href="#catalog">Zobrazit šablony</a>
           </div>
-          <div class="hero-contact-links" aria-label="Další kontaktní možnosti">
-            <a class="hero-contact-link" href="https://www.facebook.com/share/1D8igDrmuT/" target="_blank" rel="noopener" data-source-cta="hero_facebook_primary">Napsat na Facebook</a>
-            <a class="hero-contact-link" href="https://t.me/pracehub" target="_blank" rel="noopener">Telegram</a>
-          </div>
-          <div class="sale-hero-badge sale-hero-block">
-            <span>-50%</span>
-            <strong>Startovací sleva 50 %</strong>
-            <small>Web podle demo šablony od 5 000 Kč místo 10 000 Kč. Cena platí 3 hodiny od otevření stránky. Čas do konce nabídky: <b data-sale-countdown>03:00:00</b></small>
-          </div>
+          <button type="button" class="hero-video-toggle" aria-pressed="false" aria-controls="heroMedia" data-play="Přehrát video" data-pause="Pozastavit video"><span aria-hidden="true">▶︎</span> <span data-video-label>Přehrát video</span></button>
           <div class="trust-row" aria-label="Výhody">
-            <span>Živé demo šablony</span>
+
             <span>Mobilní verze</span>
             <span>Formulář na e-mail</span>
-            <span>Pomoc se zveřejněním</span>
+
             <span>Online po celé ČR</span>
           </div>
         </div>
-        <aside class="hero-showcase" aria-label="Rychlý přehled">
-          <div class="showcase-top">
-            <span>Hotové demo šablony</span>
-            <strong>v akci od 5 000 Kč / ≈200 €</strong>
-          </div>
-          <div class="hero-demo-stack">
-            <a class="hero-demo-card is-featured" href="demos/bakery-cafe/index.html">
-              <img src="assets/images/bakery-cafe/hero-bakery.jpg" alt="Demo web pro pekařství / kavárnu">
-              <span>New</span>
-              <strong>Pekařství / kavárna</strong>
-              <small>Video, menu, káva, mapa</small>
+        <figure class="studio-preview">
+            <a class="studio-device-link" href="demos/bakery-cafe/index.html" aria-label="Otevřít ukázku webu Zlatá Pec">
+              <span class="studio-monitor"><span class="studio-window" aria-hidden="true"><i></i><i></i><i></i><span>Zlatá Pec / demo</span></span><img src="assets/img/studio/desktop.webp" alt="" width="840" height="498" fetchpriority="high" decoding="async"></span>
+              <span class="studio-phone"><img src="assets/img/studio/mobile.webp" alt="" width="240" height="446" decoding="async"></span>
+              <span class="studio-preview-pill"><i aria-hidden="true"></i>Živá ukázka <span aria-hidden="true">↗︎</span></span>
             </a>
-            <a class="hero-demo-card" href="demos/restaurant-cafe/index.html">
-              <img src="assets/images/restaurant-cafe/hero-food.jpg" alt="Demo web pro restauraci / kavárnu">
-              <span>Demo</span>
-              <strong>Restaurace</strong>
-              <small>Menu, rezervace, galerie</small>
-            </a>
-            <a class="hero-demo-card" href="demos/rempro/index.html">
-              <img src="assets/img/rempro/desktop-home.png" alt="RemPro landing pro rekonstrukce">
-              <span>Demo</span>
-              <strong>Renovation</strong>
-              <small>Služby, kalkulace, poptávky</small>
-            </a>
-          </div>
-          <div class="hero-showcase-actions">
-            <a class="btn primary" href="#catalog">Všechny šablony</a>
-            <button class="btn ghost" type="button" data-open-lead data-sale-source="hero_showcase_sale">Poslat poptávku</button>
-          </div>
-          <button type="button" class="hero-video-toggle" aria-pressed="false" aria-controls="heroMedia" data-play="Přehrát video" data-pause="Pozastavit video"><span aria-hidden="true">▶</span> <span data-video-label>Přehrát video</span></button>
-        </aside>
+            <figcaption>Zlatá Pec · jeden web, dvě obrazovky</figcaption>
+          </figure>
         </div>
       </div>
     </section>
+
+    <section class="section studio-selected" aria-labelledby="selectedTitle">
+      <div class="page-shell">
+        <div class="section-head split">
+          <div><p class="eyebrow">Živé ukázky</p><h2 id="selectedTitle">Hotové demo šablony</h2></div>
+          <p>Otevřete si ukázku a vyzkoušejte ji na mobilu. Vzhled i obsah lze přizpůsobit vašemu podnikání.</p>
+        </div>
+        <div class="studio-selected-grid">
+          <a class="hero-demo-card is-featured" href="demos/bakery-cafe/index.html">
+              <img src="assets/images/bakery-cafe/hero-bakery.jpg" alt="Demo web pro pekařství / kavárnu" loading="lazy" decoding="async">
+              <span>Novinka</span>
+              <strong>Pekařství / kavárna</strong>
+              <small>Video, menu, káva, mapa</small>
+            <i aria-hidden="true">↗</i></a><a class="hero-demo-card" href="demos/restaurant-cafe/index.html">
+              <img src="assets/images/restaurant-cafe/hero-food.jpg" alt="Demo web pro restauraci / kavárnu" loading="lazy" decoding="async">
+              <span>Demo</span>
+              <strong>Restaurace</strong>
+              <small>Menu, rezervace, galerie</small>
+            <i aria-hidden="true">↗</i></a><a class="hero-demo-card" href="demos/rempro/index.html">
+              <img src="assets/img/rempro/desktop-home.png" alt="RemPro landing pro rekonstrukce" loading="lazy" decoding="async">
+              <span>Demo</span>
+              <strong>Renovation</strong>
+              <small>Služby, kalkulace, poptávky</small>
+            <i aria-hidden="true">↗</i></a>
+        </div>
+        <a class="studio-catalog-link" href="#catalog">Všechny šablony <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <section class="section catalog-section" id="catalog">
+      <div class="page-shell">
+        <div class="section-head split">
+          <div>
+            <p class="eyebrow">Katalog webů</p>
+            <h2>Vyberte si typ webu</h2>
+          </div>
+          <p>Vyberte si směr: můžete začít hotovou šablonou, objednat podobný web nebo postupně postavit individuální projekt pro svůj byznys.</p>
+        </div>
+        <div class="catalog-toolbar" aria-label="Filtry typů webů">
+          <button class="active" type="button" data-category-filter="all">Vše</button>
+          <button type="button" data-category-filter="property">Reality</button>
+          <button type="button" data-category-filter="restaurants">Restaurace</button>
+          <button type="button" data-category-filter="services">Služby</button>
+          <button type="button" data-category-filter="tourism">Turismus</button>
+          <button type="button" data-category-filter="delivery">Doručení</button>
+          <button type="button" data-category-filter="medical">Medicína</button>
+          <button type="button" data-category-filter="b2b">B2B</button>
+          <button type="button" data-category-filter="mvp">MVP</button>
+          <button type="button" data-category-filter="audit">Audit</button>
+        </div>
+        <div class="category-grid" id="categoryGrid"></div>
+        <button class="btn studio-more" id="studioCatalogMore" type="button" aria-controls="categoryGrid" aria-expanded="false" data-more="Zobrazit celý katalog" data-less="Sbalit katalog" hidden>Zobrazit celý katalog</button>
+      </div>
+    </section>
+
 
     <section class="featured-demo-section" aria-labelledby="featuredBakeryTitle">
       <div class="page-shell featured-demo-card">
@@ -146,7 +170,12 @@
           </div>
           <p>Základní cena je v Kč. V akci začíná START od 5 000 Kč / ≈200 €, pokud se projekt hodí pro hotovou demo šablonu.</p>
         </div>
-        <div class="quick-price-grid">
+                  <div class="sale-hero-badge sale-hero-block">
+            <span>-50%</span>
+            <strong>Startovací sleva 50 %</strong>
+            <small>Web podle demo šablony od 5 000 Kč místo 10 000 Kč. Cena platí 3 hodiny od otevření stránky. Čas do konce nabídky: <b data-sale-countdown>03:00:00</b></small>
+          </div>
+          <div class="quick-price-grid">
           <article>
             <span>START</span>
             <strong><span class="price-sale-current">5 000 Kč <small>≈200 €</small></span><span class="price-sale-old">běžně 10 000 Kč / ≈400 €</span></strong>
@@ -176,29 +205,6 @@
       </div>
     </section>
 
-    <section class="section catalog-section" id="catalog">
-      <div class="page-shell">
-        <div class="section-head split">
-          <div>
-            <p class="eyebrow">Katalog webů</p>
-            <h2>Jaké weby si můžete objednat</h2>
-          </div>
-          <p>Vyberte si směr: můžete začít hotovou šablonou, objednat podobný web nebo postupně postavit individuální projekt pro svůj byznys.</p>
-        </div>
-        <div class="catalog-toolbar" aria-label="Filtry typů webů">
-          <button class="active" type="button" data-category-filter="all">Vše</button>
-          <button type="button" data-category-filter="restaurants">Restaurace</button>
-          <button type="button" data-category-filter="services">Služby</button>
-          <button type="button" data-category-filter="tourism">Turismus</button>
-          <button type="button" data-category-filter="delivery">Doručení</button>
-          <button type="button" data-category-filter="medical">Medicína</button>
-          <button type="button" data-category-filter="b2b">B2B</button>
-          <button type="button" data-category-filter="mvp">MVP</button>
-          <button type="button" data-category-filter="audit">Audit</button>
-        </div>
-        <div class="category-grid" id="categoryGrid"></div>
-      </div>
-    </section>
 
     <section class="section value-section">
       <div class="page-shell">
@@ -424,6 +430,9 @@
             <img src="assets/img/portfolio-hero-poster.jpg" alt="" loading="lazy">
           </div>
           <strong>Rychlá poptávka</strong>
+          <div class="studio-contact-steps" aria-label="Co uvést v poptávce">
+            <span>01 · Zadání</span><span>02 · Termín</span><span>03 · Rozpočet</span>
+          </div>
           <p>Otevřete formulář, vyberte typ projektu a odešlete poptávku.</p>
           <button class="btn dark" type="button" data-open-lead data-sale-source="contact_panel_sale">Nechat poptávku v akci</button>
           <a class="btn telegram" href="https://t.me/pracehub" target="_blank" rel="noopener">Napsat na Telegram</a>
@@ -460,8 +469,8 @@
     </div>
   </footer>
 
-  <script src="assets/js/site-categories.js?v=portfolio-mobile-20261203-1"></script>
-  <script src="assets/js/app.js?v=portfolio-mobile-20261203-1"></script>
+  <script src="assets/js/site-categories.js?v=studio-20261203-2"></script>
+  <script src="assets/js/app.js?v=studio-20261203-2"></script>
   <script src="assets/js/web3forms-submit.js?v=web3forms-1"></script>
 </body>
 </html>

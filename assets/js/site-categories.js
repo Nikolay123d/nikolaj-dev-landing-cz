@@ -146,7 +146,7 @@ window.siteCategories = [
   },
   {
     id: "real-estate",
-    filter: "b2b",
+    filter: "property",
     title: "Web pro nemovitosti / pronájem",
     badge: "Demo k dispozici",
     status: "Hotové demo",

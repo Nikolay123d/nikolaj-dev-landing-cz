@@ -707,6 +707,11 @@ function buildPricingModal() {
     </div>`;
 }
 
+function escapeLeadText(value) {
+  const entities = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+  return String(value ?? "").replace(/[&<>"']/g, (character) => entities[character]);
+}
+
 function buildLeadModal(projectOrPlan = "") {
   const leadData = normalizeLeadPayload(projectOrPlan);
   const saleActive = isSaleActive();
@@ -724,8 +729,8 @@ function buildLeadModal(projectOrPlan = "") {
     ? `<div class="sale-form-notice">
         <strong>Vybrali jste poptávku se slevou 50 %</strong>
         <span>Promo kód: ${promoCode}</span>
-        ${selected ? `<span>Šablona: ${selected}</span>` : ""}
-        ${selectedPackage ? `<span>Balíček: ${selectedPackage}</span>` : ""}
+        ${selected ? `<span>Šablona: ${escapeLeadText(selected)}</span>` : ""}
+        ${selectedPackage ? `<span>Balíček: ${escapeLeadText(selectedPackage)}</span>` : ""}
         ${packagePrice ? `<span>Akční cena: ${packagePrice}</span>` : ""}
         ${regularPrice ? `<span>Běžná cena: ${regularPrice}</span>` : ""}
         <span>Čas do konce nabídky: <b data-sale-countdown>03:00:00</b></span>
@@ -742,8 +747,8 @@ function buildLeadModal(projectOrPlan = "") {
     </div>
     ${saleNote}
     <form class="lead-form" id="leadForm" action="https://api.web3forms.com/submit" method="POST">
-      <input type="hidden" name="selected_template" value="${selected}">
-      <input type="hidden" name="selected_package" value="${selectedPackage}">
+      <input type="hidden" name="selected_template" value="${escapeLeadText(selected)}">
+      <input type="hidden" name="selected_package" value="${escapeLeadText(selectedPackage)}">
       <input type="hidden" name="package_price" value="${packagePrice}">
       <input type="hidden" name="regular_price" value="${regularPrice}">
       <input type="hidden" name="discount_price" value="${isSale ? packagePrice : ""}">
@@ -760,8 +765,8 @@ function buildLeadModal(projectOrPlan = "") {
       <input type="hidden" name="fi-text-phone" value="">
       <input type="hidden" name="fi-text-telegram_whatsapp" value="">
       <input type="hidden" name="fi-text-business_type" value="">
-      <input type="hidden" name="fi-text-selected_template" value="${selected}">
-      <input type="hidden" name="fi-text-selected_package" value="${selectedPackage}">
+      <input type="hidden" name="fi-text-selected_template" value="${escapeLeadText(selected)}">
+      <input type="hidden" name="fi-text-selected_package" value="${escapeLeadText(selectedPackage)}">
       <input type="hidden" name="fi-text-package_price" value="${packagePrice}">
       <input type="hidden" name="fi-text-regular_price" value="${regularPrice}">
       <input type="hidden" name="fi-text-discount_price" value="${isSale ? packagePrice : ""}">
@@ -811,7 +816,7 @@ function buildLeadModal(projectOrPlan = "") {
           <option>Flexibilně</option>
         </select></label>
       </div>
-      <label>Vybraná šablona<input name="selected_template_visible" placeholder="Odkaz nebo název šablony" value="${selected}"></label>
+      <label>Vybraná šablona<input name="selected_template_visible" placeholder="Odkaz nebo název šablony" value="${escapeLeadText(selected)}"></label>
       <div class="field-row">
         <label>Balíček / úroveň spuštění<select name="selected_package_visible" required>
           <option value="">Potřebuji poradit</option>
@@ -819,7 +824,7 @@ function buildLeadModal(projectOrPlan = "") {
         </select></label>
         <label>Cena balíčku<input name="package_price_visible" value="${packagePrice}" placeholder="Automaticky po výběru" readonly></label>
       </div>
-      <label>Co potřebujete udělat?<textarea name="message" rows="5" required placeholder="Popište službu, termín, materiály a co už máte">${messageValue}</textarea></label>
+      <label>Co potřebujete udělat?<textarea name="message" rows="5" required placeholder="Popište službu, termín, materiály a co už máte">${escapeLeadText(messageValue)}</textarea></label>
       <button class="btn dark full" type="submit">Odeslat poptávku</button>
       <div class="messenger-row">
         <a href="https://t.me/pracehub" target="_blank" rel="noopener">Telegram @pracehub</a>
@@ -848,7 +853,7 @@ function buildCategoryModal(category) {
         <h3>Co lze zahrnout</h3>
         <ul>${featureList(category.features)}</ul>
         <div class="modal-actions-row">
-          ${category.demoUrl ? `<a class="btn dark" href="${category.demoUrl}">Zobrazit šablonu</a>` : ""}
+          ${category.demoUrl ? `<a class="btn dark" href="${category.demoUrl}">Otevřít demo ↗</a>` : ""}
           <button class="btn primary" type="button" data-lead-category="${category.id}" data-sale-source="category_detail_sale">${saleActive ? "Objednat se slevou -50 %" : "Objednat podobný web"}</button>
         </div>
       </div>
@@ -1014,13 +1019,13 @@ function openLeadFromUrl() {
   const params = new URLSearchParams(window.location.search);
   if (params.get("lead") !== "1") return;
   const packageKey = params.get("package") || "";
-  const template = params.get("template") || "";
+  const template = (params.get("template") || "").trim().slice(0, 180);
   const plan = pricingPlans.find((item) => item.key.toLowerCase() === packageKey.toLowerCase());
   window.setTimeout(() => {
     openModal("lead", {
       kind: "package",
       template,
-      package: plan?.key || packageKey,
+      package: plan?.key || "",
       price: plan?.price || ""
     });
     const cleanUrl = `${window.location.pathname}${window.location.hash || ""}`;
@@ -1039,12 +1044,31 @@ function renderCategoryVisual(category, lazy = true) {
     </div>`;
 }
 
+const studioCatalogMore = document.querySelector("#studioCatalogMore");
+let studioCatalogExpanded = false;
+if (studioCatalogMore) {
+  studioCatalogMore.addEventListener("click", () => {
+    studioCatalogExpanded = !studioCatalogExpanded;
+    renderCategories();
+    if (!studioCatalogExpanded) {
+      document.querySelector("#catalog")?.scrollIntoView({ block: "start" });
+    }
+  });
+}
+
 function renderCategories(filter = "all") {
   if (!categoryGrid) return;
   const saleActive = isSaleActive();
   const startPlan = pricingPlans.find((item) => item.key === "Start");
   const list = filter === "all" ? siteCategories : siteCategories.filter((category) => category.filter === filter);
-  categoryGrid.innerHTML = list.map((category) => {
+  const limited = studioCatalogMore && filter === "all" && list.length > 6;
+  if (studioCatalogMore) {
+    studioCatalogMore.hidden = !limited;
+    studioCatalogMore.setAttribute("aria-expanded", String(studioCatalogExpanded));
+    studioCatalogMore.textContent = studioCatalogExpanded ? studioCatalogMore.dataset.less : studioCatalogMore.dataset.more;
+  }
+  const visible = limited && !studioCatalogExpanded ? list.slice(0, 6) : list;
+  categoryGrid.innerHTML = visible.map((category) => {
     const isExternalDemo = category.externalDemo || category.demoUrl?.startsWith("http");
     return `
     <article class="category-card ${category.highlight ? `category-card--${category.highlight}` : ""}">
@@ -1190,9 +1214,14 @@ document.querySelectorAll("[data-filter]").forEach((button) => {
 });
 
 document.querySelectorAll("[data-category-filter]").forEach((button) => {
+  button.setAttribute("aria-pressed", String(button.classList.contains("active")));
   button.addEventListener("click", () => {
-    document.querySelectorAll("[data-category-filter]").forEach((item) => item.classList.remove("active"));
-    button.classList.add("active");
+    document.querySelectorAll("[data-category-filter]").forEach((item) => {
+      const selected = item === button;
+      item.classList.toggle("active", selected);
+      item.setAttribute("aria-pressed", String(selected));
+    });
+    studioCatalogExpanded = false;
     renderCategories(button.dataset.categoryFilter);
   });
 });
