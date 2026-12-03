@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Demo web pro restauraci | Nikolaj Dev</title>
+<title>Luma Bistro Prague · Ukázka restaurace</title>
 <meta name="description" content="Demo landing page pro restauraci nebo kavárnu: menu, rezervace, galerie, otevírací doba, kontaktní tlačítka a mobilní design.">
 <meta property="og:title" content="Demo web pro restauraci / kavárnu">
 <meta property="og:description" content="Menu, reservation, gallery, opening hours and contact buttons for a modern restaurant website.">
@@ -85,14 +85,15 @@ footer{padding:34px 0;background:var(--espresso);color:rgba(255,255,255,.68)}foo
 </style>
   <link rel="stylesheet" href="../shared/demo-standalone.css?v=mobile-20261203">
   <link rel="stylesheet" href="../shared/demo-guide.css?v=1">
+  <link rel="stylesheet" href="hospitality.css?v=20261203-1">
 </head>
-<body class="nd-bistro">
+<body class="nd-bistro hospitality-site hospitality-restaurant">
   <div class="demo-bar">
     <span>DEMO šablona restaurace</span>
     <span class="nd-bar-separator" aria-hidden="true">·</span>
     <a href="../../index.html#catalog">← Zpět</a>
     <span class="nd-bar-separator" aria-hidden="true">·</span>
-    <a class="order" href="#booking">Objednat podobný web</a>
+    <a class="order" href="../../index.html?lead=1&amp;template=Luma%20Bistro#contacts">Objednat podobný web</a>
   </div>
 
   <nav class="site-nav" aria-label="Navigace Luma Bistro">
@@ -109,36 +110,19 @@ footer{padding:34px 0;background:var(--espresso);color:rgba(255,255,255,.68)}foo
   </nav>
 
   <main id="top">
-    <section class="hero">
-      <div class="hero-media" aria-hidden="true">
-        <img src="../../assets/images/restaurant-cafe/hero-food.jpg" alt="">
-        <video class="hero-video" muted loop playsinline preload="none" poster="../../assets/images/restaurant-cafe/hero-food.jpg">
-          <source src="../../assets/videos/restaurant-cafe/hero-charring.webm" type="video/webm">
-        </video>
-      </div>
-      <div class="wrap hero-content">
-        <p class="eyebrow">Luma Bistro Prague</p>
-        <h1>Teplá kuchyně, sezónní jídla a útulné večery v centru Prahy</h1>
-        <p>Menu, rezervace, fotky jídel, kontakty a mapa - vše, co host potřebuje, aby si rychle vybral restauraci a nechal poptávku.</p>
-        <div class="hero-actions">
-          <a class="btn primary" href="#booking">Rezervovat stůl</a>
-          <a class="btn secondary" href="#menu">Zobrazit menu</a>
-        </div>
-        <div class="chips">
-          <span>Praha</span><span>Online rezervace</span><span>Menu s cenami</span><span>Mobilní verze</span>
-        </div>
-      </div>
-    </section>
+    <section  class="hero ht-hero">
+   <div class="ht-grid">
+     <div class="ht-copy"><span class="ht-eyebrow">Luma Bistro Prague</span><h1>Sezónní menu.<br><em>Útulný večer.</em></h1>
+     <p class="ht-lead">Prohlédněte si menu Luma Bistro a vyzkoušejte, jak host vybírá čas i stůl.</p><div class="ht-actions"><a class="ht-btn" href="#menu">Zobrazit menu</a><a class="ht-btn alt" href="#booking">Vyzkoušet rezervaci</a></div><ul class="ht-meta"><li>Praha 1 · vzorová lokalita</li><li>Demonstrační web</li></ul></div>
+     <figure class="ht-visual"><img src="../../assets/images/restaurant-cafe/dish-burrata.jpg" width="960" height="720" alt="Burrata s rajčaty" loading="eager" fetchpriority="high"><figcaption>Snímek z ukázky</figcaption></figure>
+   </div>
+ </section>
 
-    <section class="info-strip">
-      <div class="wrap info-grid">
-        <article><span>Otevírací doba</span><strong>Po–Ne 10:00–22:00</strong></article>
-        <article><span>Lokalita</span><strong>Prague 1 / centrum</strong></article>
-        <article><span>Telefon</span><strong><a href="tel:+420777123456">+420 777 123 456</a></strong></article>
-        <article><span>Rezervace</span><strong>Odpovíme během dne</strong></article>
-        <article><span>Kuchyně</span><strong>Seasonal / brunch</strong></article>
-      </div>
-    </section>
+    <section class="info-strip"><div class="wrap info-grid">
+ <article><span>Vzorová otevírací doba</span><strong>Denně 10:00–22:00</strong></article>
+ <article><span>Vzorová lokalita</span><strong>Praha 1 · centrum</strong></article>
+ <article><span>Menu</span><strong><a href="#full-menu">Jídla a nápoje</a></strong></article>
+ <article><span>Rezervace</span><strong><a href="#booking">Ukázka bez odeslání</a></strong></article></div></section>
 
     <section class="section">
       <div class="wrap split">
@@ -163,7 +147,7 @@ footer{padding:34px 0;background:var(--espresso);color:rgba(255,255,255,.68)}foo
       <div class="wrap">
         <div class="section-head">
           <div><p class="kicker">Menu</p><h2>Oblíbená jídla</h2></div>
-          <p>Demo menu lze nahradit reálnými jídly, cenami, fotkami a kategoriemi restaurace.</p>
+          <p>Ukázka sezónní nabídky: předkrm, těstoviny, ryba a dezert. Ceny jsou vzorové.</p>
         </div>
         <div class="dish-grid">
           <article class="dish-card"><img src="../../assets/images/restaurant-cafe/dish-burrata.jpg" alt="Burrata with tomatoes" loading="lazy"><div class="dish-body"><h3>Burrata with tomatoes</h3><p>Krémová burrata, rajčata, zelený olej a křupavý chléb.</p><div class="dish-meta"><span>vegetarian</span><strong>245 Kč</strong></div></div></article>
@@ -172,58 +156,31 @@ footer{padding:34px 0;background:var(--espresso);color:rgba(255,255,255,.68)}foo
           <article class="dish-card"><img src="../../assets/images/restaurant-cafe/dish-dessert.jpg" alt="Chocolate fondant" loading="lazy"><div class="dish-body"><h3>Chocolate fondant</h3><p>Teplý čokoládový dezert s měkkým středem.</p><div class="dish-meta"><span>dessert</span><strong>185 Kč</strong></div></div></article>
         </div>
       </div>
-    </section>
+    <div class="wrap menu-btn"><a class="btn secondary" href="#full-menu">Jídla a nápoje ↓</a></div></section>
 
-    <section class="section">
+    <section class="section" id="full-menu">
       <div class="wrap">
         <div class="section-head">
-          <div><p class="kicker">Celé menu</p><h2>Menu bez PDF pasti</h2></div>
+          <div><p class="kicker">Celé menu</p><h2>Jídla a nápoje</h2></div>
           <p>Host si může přečíst menu přímo na webu: rychle, pohodlně a bez stahování souboru.</p>
         </div>
-        <div class="menu-board">
-          <div class="menu-col"><h3>Starters</h3><div class="menu-item"><div><strong>Beef tartare with toast</strong><p>Kapary, hořčice, čerstvý chléb.</p></div><strong>295 Kč</strong></div><div class="menu-item"><div><strong>Seasonal soup</strong><p>Denní krémová polévka.</p></div><strong>135 Kč</strong></div><div class="menu-item"><div><strong>Goat cheese salad</strong><p>Ořechy, jablko, med.</p></div><strong>225 Kč</strong></div></div>
-          <div class="menu-col"><h3>Main dishes</h3><div class="menu-item"><div><strong>Duck confit</strong><p>Brambory, omáčka demi-glace.</p></div><strong>395 Kč</strong></div><div class="menu-item"><div><strong>Truffle pasta</strong><p>Smetana, parmazán, bylinky.</p></div><strong>345 Kč</strong></div><div class="menu-item"><div><strong>Vegetable risotto</strong><p>Sezónní zelenina a sýr.</p></div><strong>285 Kč</strong></div></div>
-          <div class="menu-col"><h3>Desserts</h3><div class="menu-item"><div><strong>Chocolate fondant</strong><p>Zmrzlina a bobulové ovoce.</p></div><strong>185 Kč</strong></div><div class="menu-item"><div><strong>Lemon tart</strong><p>Krém, sníh a citronová kůra.</p></div><strong>165 Kč</strong></div></div>
-          <div class="menu-col"><h3>Drinks</h3><div class="menu-item"><div><strong>Homemade lemonade</strong><p>Citrus, máta, led.</p></div><strong>95 Kč</strong></div><div class="menu-item"><div><strong>Glass of house wine</strong><p>White / red / rose.</p></div><strong>125 Kč</strong></div></div>
+        <nav class="menu-nav" aria-label="Menu"><a href="#menu-part-0">Předkrmy</a><a href="#menu-part-1">Hlavní jídla</a><a href="#menu-part-2">Dezerty</a><a href="#menu-part-3">Nápoje</a></nav><div class="menu-board">
+          <div class="menu-col" id="menu-part-0"><h3>Předkrmy</h3><div class="menu-item"><div><strong>Beef tartare with toast</strong><p>Kapary, hořčice, čerstvý chléb.</p></div><strong>295 Kč</strong></div><div class="menu-item"><div><strong>Seasonal soup</strong><p>Denní krémová polévka.</p></div><strong>135 Kč</strong></div><div class="menu-item"><div><strong>Goat cheese salad</strong><p>Ořechy, jablko, med.</p></div><strong>225 Kč</strong></div></div>
+          <div class="menu-col" id="menu-part-1"><h3>Hlavní jídla</h3><div class="menu-item"><div><strong>Duck confit</strong><p>Brambory, omáčka demi-glace.</p></div><strong>395 Kč</strong></div><div class="menu-item"><div><strong>Truffle pasta</strong><p>Smetana, parmazán, bylinky.</p></div><strong>345 Kč</strong></div><div class="menu-item"><div><strong>Vegetable risotto</strong><p>Sezónní zelenina a sýr.</p></div><strong>285 Kč</strong></div></div>
+          <div class="menu-col" id="menu-part-2"><h3>Dezerty</h3><div class="menu-item"><div><strong>Chocolate fondant</strong><p>Zmrzlina a bobulové ovoce.</p></div><strong>185 Kč</strong></div><div class="menu-item"><div><strong>Lemon tart</strong><p>Krém, sníh a citronová kůra.</p></div><strong>165 Kč</strong></div></div>
+          <div class="menu-col" id="menu-part-3"><h3>Nápoje</h3><div class="menu-item"><div><strong>Homemade lemonade</strong><p>Citrus, máta, led.</p></div><strong>95 Kč</strong></div><div class="menu-item"><div><strong>Glass of house wine</strong><p>White / red / rose.</p></div><strong>125 Kč</strong></div></div>
         </div>
         <p class="menu-note">Demo content: položky, ceny a alergeny se upraví pro reálnou restauraci.</p>
       </div>
     </section>
 
-    <section class="section booking" id="booking">
-      <div class="wrap split">
-        <div>
-          <p class="kicker">Rezervace</p>
-          <h2>Rezervovat stůl</h2>
-          <p>Formulář je demonstrační, ale ukazuje, jak lze přijímat poptávky od hostů: jméno, kontakt, datum, čas a počet hostů.</p>
-          <div class="hero-actions">
-            <a class="btn secondary" href="tel:+420777123456">Zavolat</a>
-            <a class="btn secondary" href="https://t.me/pracehub" target="_blank" rel="noopener">Telegram</a>
-          </div>
-        </div>
-        <div class="booking-card">
-          <form action="https://api.web3forms.com/submit" method="POST">
-            <input type="hidden" name="selected_template" value="Demo web pro restauraci / kavárnu">
-            <input type="hidden" name="selected_package" value="">
-            <input type="hidden" name="package_price" value="">
-            <input type="hidden" name="source" value="restaurant-demo">
-            <select name="selected_package_visible" required>
-              <option value="">Vyberte balíček webu</option>
-              <option value="Start" data-price="10 000 Kč / ≈400 €">START — 10 000 Kč / ≈400 € — hotová demo šablona</option>
-              <option value="Plus" data-price="20 000 Kč / ≈800 €">PLUS — 20 000 Kč / ≈800 € — více bloků a úpravy</option>
-              <option value="Pro" data-price="od 30 000 Kč / od ≈1 200 €">PRO — od 30 000 Kč / od ≈1 200 € — pro reklamu a růst</option>
-            </select>
-            <input name="package_price_visible" placeholder="Cena balíčku" readonly>
-            <div class="field-row"><input name="name" placeholder="Jméno" required><input name="phone" placeholder="Telefon" required></div>
-            <input name="email" type="email" placeholder="Email">
-            <div class="field-row"><input name="date" type="date"><input name="time" type="time"></div>
-            <select name="guests"><option>2 hosté</option><option>3-4 hosté</option><option>5-8 hostů</option><option>Akce / větší společnost</option></select>
-            <textarea name="message" rows="4" placeholder="Komentář: příležitost, přání, alergie"></textarea>
-            <button class="btn primary full" type="submit">Odeslat poptávku</button>
-          </form>
-        </div>
-      </div>
-    </section>
+    <section class="section booking" id="booking"><div class="wrap split"><div><p class="kicker">Rezervace</p><h2>Stůl v Luma Bistro</h2><p>Vyzkoušejte cestu hosta: vyberte datum, čas a počet hostů. Údaje zůstávají na stránce a stůl se nerezervuje.</p>
+ <a class="btn secondary ht-studio-cta" href="../../index.html?lead=1&amp;template=Luma%20Bistro#contacts">Chci podobný web</a></div>
+ <div class="booking-card"><form method="dialog" data-ht-booking><div class="field-row">
+ <label><span>Datum návštěvy</span><input type="date" name="date" required></label>
+ <label><span>Čas</span><input type="time" name="time" required></label></div>
+ <label><span>Počet hostů</span><select name="guests"><option>2</option><option>3–4</option><option>5–8</option></select></label>
+ <button class="btn primary full" type="submit">Zobrazit ukázku rezervace</button><p role="status" aria-live="polite"></p></form></div></div></section>
 
     <section class="section template-pricing" id="pricing">
       <div class="wrap">
@@ -236,19 +193,19 @@ footer{padding:34px 0;background:var(--espresso);color:rgba(255,255,255,.68)}foo
             <span class="badge">START</span><strong>10 000 Kč <small>≈400 €</small></strong><h3>Start Restaurace Site</h3>
             <p>Menu, kontakty, rezervace, mobilní verze a základní struktura.</p>
             <small>+ doména ~150–300 Kč / rok</small><small>+ hosting 0 Kč pro běžný landing page</small>
-            <a class="btn primary" href="#booking" data-package="Start" data-package-price="10 000 Kč / ≈400 €">Vybrat Start</a>
+            <a class="btn primary" href="../../index.html?lead=1&amp;template=Luma%20Bistro&amp;package=Start#contacts" data-package="Start" data-package-price="10 000 Kč / ≈400 €">Vybrat Start</a>
           </article>
           <article class="template-price-card recommended">
             <span class="badge">Populární</span><strong>20 000 Kč <small>≈800 €</small></strong><h3>Restaurace Plus</h3>
             <p>Více bloků, fotek, druhý jazyk, děkovací stránka a základní analytika.</p>
             <small>+ doména ~150–300 Kč / rok</small><small>+ hosting 0 Kč pro běžný landing page</small>
-            <a class="btn primary" href="#booking" data-package="Plus" data-package-price="20 000 Kč / ≈800 €">Vybrat Plus</a>
+            <a class="btn primary" href="../../index.html?lead=1&amp;template=Luma%20Bistro&amp;package=Plus#contacts" data-package="Plus" data-package-price="20 000 Kč / ≈800 €">Vybrat Plus</a>
           </article>
           <article class="template-price-card premium">
             <span class="badge">PRO</span><strong>od 30 000 Kč <small>od ≈1 200 €</small></strong><h3>Restaurace Pro</h3>
             <p>UTM, základ SEO, další sekce a příprava na reklamu.</p>
             <small>+ doména ~150–300 Kč / rok</small><small>+ placené služby podle zadání</small>
-            <a class="btn primary" href="#booking" data-package="Pro" data-package-price="od 30 000 Kč / od ≈1 200 €">Probrat Pro</a>
+            <a class="btn primary" href="../../index.html?lead=1&amp;template=Luma%20Bistro&amp;package=Pro#contacts" data-package="Pro" data-package-price="od 30 000 Kč / od ≈1 200 €">Probrat Pro</a>
           </article>
         </div>
         <div class="template-cost-note"><strong>Minimální spuštění:</strong> START 10 000 Kč / ≈400 € + doména přibližně 150–300 Kč / rok + bezplatný hosting. U jednoduchého prezentačního webu může být měsíční hosting 0 Kč. Doména, placené formuláře, placený hosting, reklamní rozpočet, logo, profesionální fotky, překlady a složité funkce se platí zvlášť.</div>
@@ -290,28 +247,11 @@ footer{padding:34px 0;background:var(--espresso);color:rgba(255,255,255,.68)}foo
       </div>
     </section>
 
-    <section class="section" id="contact">
-      <div class="wrap location-card">
-        <div>
-          <p class="kicker">Kontakt</p>
-          <h2>Luma Bistro Prague</h2>
-          <p class="lead">Demo address: Prague 1, near the river. Pro reálný projekt sem přijde přesná adresa, telefon, sociální sítě a mapa.</p>
-          <div class="contact-list">
-            <a href="tel:+420777123456">Zavolat: +420 777 123 456</a>
-            <a href="#booking">Rezervovat stůl</a>
-            <a href="https://t.me/pracehub" target="_blank" rel="noopener">Messenger / Telegram</a>
-            <span>Po–Ne 10:00–22:00</span>
-          </div>
-        </div>
-        <div class="map-box">
-          <div><h3>Mapa bez těžkého iframe</h3><p>Na reálném webu tlačítko otevře Google Maps.</p><a class="btn dark" href="https://maps.google.com/?q=Prague%201" target="_blank" rel="noopener">Otevřít mapu</a></div>
-        </div>
-      </div>
-    </section>
+    <section class="section" id="contact"><div class="wrap location-card"><div><p class="kicker">Lokalita a hodiny</p><h2>Luma Bistro Prague</h2><p class="lead">Vzorová lokalita: Praha 1. Skutečná adresa a telefon se doplní pro váš podnik.</p><div class="contact-list"><span>Příklad: denně 10:00–22:00</span><a href="#booking">Vyzkoušet rezervaci</a><a href="../../index.html?lead=1&amp;template=Luma%20Bistro#contacts">Probrat svůj web se studiem</a></div></div><div class="map-box"><div><h3>Praha 1 · vzorová lokalita</h3><p>Ukázka neuvádí skutečnou adresu podniku.</p></div></div></div></section>
 
     <section class="section">
       <div class="wrap faq-grid">
-        <details open><summary>Lze rezervovat stůl online?</summary><p>Ano, formulář může odesílat poptávku na e-mail nebo do CRM.</p></details>
+        <details open><summary>Lze rezervovat stůl online?</summary><p>Na této stránce si můžete vyzkoušet pouze průběh. Skutečná rezervace vyžaduje napojení rezervačního kanálu.</p></details>
         <details><summary>Máte business lunch?</summary><p>Lze přidat samostatný blok lunch menu a měnit ho bez předělávání webu.</p></details>
         <details><summary>Lze uspořádat akci?</summary><p>Ano, web může sbírat poptávky na narozeniny, bankety a firemní akce.</p></details>
         <details><summary>Lze objednat web tohoto typu?</summary><p>Ano. Tuto demo šablonu lze upravit pro kavárnu, restauraci, bar nebo rozvoz jídla.</p></details>
@@ -326,7 +266,7 @@ footer{padding:34px 0;background:var(--espresso);color:rgba(255,255,255,.68)}foo
           <p>Tuto demo šablonu lze upravit pro kavárnu, restauraci, bar nebo rozvoz jídla: vyměnit menu, fotky, kontakty, styl, připojit rezervační formulář a web zveřejnit.</p>
         </div>
         <div class="final-actions">
-          <a class="btn primary" href="#booking">Objednat podobný web</a>
+          <a class="btn primary" href="../../index.html?lead=1&amp;template=Luma%20Bistro#contacts">Objednat podobný web</a>
           <a class="btn secondary" href="../../index.html#catalog">Vrátit se do portfolia</a>
           <a class="btn secondary" href="https://t.me/pracehub" target="_blank" rel="noopener">Napsat na Telegram</a>
         </div>
@@ -337,8 +277,8 @@ footer{padding:34px 0;background:var(--espresso);color:rgba(255,255,255,.68)}foo
   <nav class="bottom-nav" aria-label="Rychlé akce">
     <a href="#menu">Menu</a>
     <a href="#booking">Stůl</a>
-    <a href="tel:+420777123456">Volání</a>
-    <a href="#contact">Mapa</a>
+    <a href="#contact">Hodiny</a>
+    <a href="#contact">Lokalita</a>
   </nav>
 
   <footer>
@@ -411,34 +351,21 @@ footer{padding:34px 0;background:var(--espresso);color:rgba(255,255,255,.68)}foo
         observer.observe(video);
       });
 
-      const bookingForm = document.querySelector("#booking form");
-      const packageSelect = bookingForm?.querySelector("[name='selected_package_visible']");
-      const packagePriceVisible = bookingForm?.querySelector("[name='package_price_visible']");
-      const syncPackage = (packageName, packagePrice) => {
-        if (!bookingForm) return;
-        bookingForm.querySelector("[name='selected_package']").value = packageName || "";
-        bookingForm.querySelector("[name='package_price']").value = packagePrice || "";
-        if (packageSelect) packageSelect.value = packageName || "";
-        if (packagePriceVisible) packagePriceVisible.value = packagePrice || "";
-      };
-      packageSelect?.addEventListener("change", () => {
-        const option = packageSelect.selectedOptions[0];
-        syncPackage(packageSelect.value, option?.dataset.price || "");
-      });
-      bookingForm?.addEventListener("submit", () => {
-        const option = packageSelect?.selectedOptions[0];
-        syncPackage(packageSelect?.value || "", option?.dataset.price || packagePriceVisible?.value || "");
-      });
-      document.querySelectorAll("[data-package]").forEach((link) => {
-        link.addEventListener("click", () => {
-          syncPackage(link.dataset.package || "", link.dataset.packagePrice || "");
-        });
-      });
+
     })();
   </script>
   <script src="../../assets/js/demo-sale.js"></script>
-  <script src="../../assets/js/web3forms-submit.js?v=web3forms-1"></script>
+
   <script src="../shared/demo-guide.js?v=1"></script>
+<script>
+   (()=>{const form=document.querySelector('[data-ht-booking]');if(!form)return;form.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(form);const status=form.querySelector('[role=status]');status.textContent='Ukázka rezervace: '+f.get('date')+' · '+f.get('time')+' · '+f.get('guests')+' hosté. Nic nebylo odesláno.';});})();
+ </script>
+<script>
+   window.addEventListener('DOMContentLoaded',()=>{
+    const guide=document.querySelector('.nd-demo-guide, .nd-guide');const content=document.getElementById('full-menu');if(guide&&content)content.after(guide);
+   });
+   document.addEventListener('click',e=>{const link=e.target.closest('.demo-sale-popup a.btn.primary');if(!link)return;e.preventDefault();e.stopPropagation();location.href='../../index.html?lead=1&template=Luma%20Bistro#contacts';},true);
+ </script>
 </body>
 </html>
 

@@ -7,7 +7,7 @@
   <meta property="og:title" content="Zlatá Pec Pekařství / kavárna Demo | Nikolaj Dev">
   <meta property="og:description" content="Prémiový fiktivní demo landing pro pekařství, kavárnu nebo coffee shop s videem, menu, galerií, mapou a poptávkovým formulářem.">
   <meta property="og:image" content="../../assets/images/bakery-cafe/hero-bakery.jpg">
-  <title>Zlatá Pec Pekařství / kavárna Demo | Nikolaj Dev</title>
+  <title>Zlatá Pec · Ukázka pekařství a kavárny</title>
   <style>
     :root {
       --blue: #2e4fa3;
@@ -446,12 +446,13 @@
   </style>
   <link rel="stylesheet" href="../shared/demo-standalone.css?v=mobile-20261203">
   <link rel="stylesheet" href="../shared/demo-guide.css?v=1">
+  <link rel="stylesheet" href="hospitality.css?v=20261203-1">
 </head>
-<body class="nd-bakery">
+<body class="nd-bakery hospitality-site hospitality-bakery">
   <div class="demo-bar">
     <span>DEMO-ŠABLONA PRO PEKÁRNU / KAVÁRNU</span>
     <a href="../../index.html#catalog">← Zpět</a>
-    <a class="order-link" href="#order">Objednat podobný web</a>
+    <a class="order-link" href="../../index.html?lead=1&amp;template=Zlat%C3%A1%20Pec#contacts">Objednat podobný web</a>
   </div>
 
   <header class="nav" aria-label="Navigace demo webu">
@@ -469,37 +470,18 @@
   </header>
 
   <main id="top">
-    <section class="hero">
-      <img class="hero-poster" src="../../assets/images/bakery-cafe/hero-bakery.jpg" alt="" aria-hidden="true" loading="eager" decoding="async">
-      <video class="hero-video" muted loop playsinline preload="none" poster="../../assets/images/bakery-cafe/hero-bakery.jpg" aria-hidden="true">
-        <source src="../../assets/videos/bakery-cafe/hero-pastry.webm" type="video/webm">
-      </video>
-      <div class="shell hero-content">
-        <p class="eyebrow">DEMO-ŠABLONA PRO PEKÁRNU / KAVÁRNU</p>
-        <h1>Čerstvý chléb, káva a pečivo každé ráno</h1>
-        <p class="hero-sub">Menu, otevírací doba, mapa, volání a poptávky - vše, co host potřebuje, aby rychle našel pekárnu a vybral si, co ochutnat.</p>
-        <div class="hero-actions">
-          <a class="btn primary" href="#menu">Zobrazit menu</a>
-          <a class="btn light" href="#order">Nechat poptávku</a>
-          <a class="btn ghost" href="#contact">Otevřít mapu</a>
-        </div>
-        <div class="chips">
-          <span>Adresa vaší pekárny</span>
-          <span>Denně 7:00–19:00</span>
-          <span>Menu s cenami</span>
-          <span>Mobilní verze</span>
-        </div>
-      </div>
-    </section>
+    <section  class="hero ht-hero">
+   <div class="ht-grid">
+     <div class="ht-copy"><span class="ht-eyebrow">Zlatá Pec · Bakery & Coffee</span><h1>Chléb, káva<br><em>a ráno.</em></h1>
+     <p class="ht-lead">Kváskový chléb, křehké pečivo a káva v nabídce Zlatá Pec. Vyberte kategorii a prohlédněte si, jak funguje vitrína pekárny.</p><div class="ht-actions"><a class="ht-btn" href="#menu">Prohlédnout nabídku</a><a class="ht-btn alt" href="#contact">Hodiny a lokalita</a></div><ul class="ht-meta"><li>Vzorové ceny v Kč</li><li>Demonstrační web</li></ul></div>
+     <figure class="ht-visual"><img src="../../assets/images/bakery-cafe/hero-bakery.jpg" width="960" height="720" alt="Kváskový chléb Zlatá Pec" loading="eager" fetchpriority="high"><figcaption>Snímek z ukázky</figcaption></figure>
+   </div>
+ </section>
 
-    <div class="shell info-strip" aria-label="Rychlé informace">
-      <div class="info-grid">
-        <div class="info-card"><span>Hours</span><strong>Denně 7:00–19:00</strong></div>
-        <div class="info-card"><span>Location</span><strong>Adresa vaší pekárny</strong></div>
-        <a class="info-card" href="#order"><span>Phone</span><strong>+420 XXX XXX XXX</strong></a>
-        <a class="info-card" href="#contact"><span>Mapa</span><strong>Otevřít mapu</strong></a>
-      </div>
-    </div>
+    <div class="shell info-strip" aria-label="Rychlé informace"><div class="info-grid">
+ <div class="info-card"><span>Vzorová otevírací doba</span><strong>Denně 7:00–19:00</strong></div>
+ <a class="info-card" href="#menu"><span>Nabídka</span><strong>Chléb, pečivo a káva</strong></a>
+ <a class="info-card" href="#contact"><span>Lokalita</span><strong>Vzor kontaktní části</strong></a></div></div>
 
     <section class="promise">
       <div class="shell promise-grid">
@@ -523,42 +505,40 @@
     <section class="menu" id="menu">
       <div class="shell">
         <div class="section-head">
-          <h2>Menu, které se dobře čte z telefonu</h2>
+          <h2>Vitrína pekárny</h2>
           <p>Chléb, pečivo, káva a snídaně - vše, co chce host vidět před návštěvou.</p>
         </div>
-        <div class="tabs" aria-label="Kategorie menu">
-          <span>Chléb</span><span>Pečivo</span><span>Sladké</span><span>Slané</span><span>Káva</span><span>Snídaně</span>
-        </div>
+        <div class="ht-tabs" role="group" aria-label="Filtr vitríny"><button type="button" data-ht-filter="all" aria-pressed="true">Vše</button><button type="button" data-ht-filter="bread" aria-pressed="false">Chléb</button><button type="button" data-ht-filter="pastry" aria-pressed="false">Pečivo</button><button type="button" data-ht-filter="sweet" aria-pressed="false">Sladké</button><button type="button" data-ht-filter="savory" aria-pressed="false">Slané</button><button type="button" data-ht-filter="coffee" aria-pressed="false">Káva</button><button type="button" data-ht-filter="breakfast" aria-pressed="false">Snídaně</button></div>
         <div class="product-grid">
-          <article class="product">
+          <article class="product" data-ht-category="bread">
             <img src="../../assets/images/bakery-cafe/hero-bakery.jpg" alt="Kváskový chléb" loading="lazy">
             <div class="product-body"><h3>Kváskový chléb</h3><p>Pevná kůrka, měkká střídka, pečeme ráno.</p><div class="product-meta"><strong>95 Kč</strong><span>daily</span></div></div>
           </article>
-          <article class="product">
+          <article class="product" data-ht-category="pastry">
             <img src="../../assets/images/bakery-cafe/croissant.jpg" alt="Máslový croissant" loading="lazy">
             <div class="product-body"><h3>Máslový croissant</h3><p>Listové těsto, máslo, křupavá kůrka.</p><div class="product-meta"><strong>65 Kč</strong><span>bestseller</span></div></div>
           </article>
-          <article class="product">
+          <article class="product" data-ht-category="savory">
             <img src="../../assets/images/bakery-cafe/focaccia.jpg" alt="Focaccia" loading="lazy">
             <div class="product-body"><h3>Focaccia s rajčaty</h3><p>Olivový olej, rozmarýn a sezónní zelenina.</p><div class="product-meta"><strong>120 Kč</strong><span>vegetarian</span></div></div>
           </article>
-          <article class="product">
+          <article class="product" data-ht-category="pastry sweet">
             <img src="../../assets/images/bakery-cafe/cinnamon-roll.jpg" alt="Cinnamon roll" loading="lazy">
             <div class="product-body"><h3>Cinnamon roll</h3><p>Měkké sladké pečivo se skořicí a polevou.</p><div class="product-meta"><strong>75 Kč</strong><span>sweet</span></div></div>
           </article>
-          <article class="product">
+          <article class="product" data-ht-category="coffee">
             <img src="../../assets/images/bakery-cafe/flat-white.jpg" alt="Flat white" loading="lazy">
             <div class="product-body"><h3>Flat white</h3><p>Káva k čerstvému pečivu, možnost take away.</p><div class="product-meta"><strong>85 Kč</strong><span>coffee</span></div></div>
           </article>
-          <article class="product">
+          <article class="product" data-ht-category="pastry sweet">
             <img src="../../assets/images/bakery-cafe/bakery-counter.jpg" alt="Pistachio pastry" loading="lazy">
             <div class="product-body"><h3>Pistachio pastry</h3><p>Sezónní dezert do vitríny a na předobjednávku.</p><div class="product-meta"><strong>89 Kč</strong><span>popular</span></div></div>
           </article>
-          <article class="product">
+          <article class="product" data-ht-category="coffee breakfast">
             <img src="../../assets/images/bakery-cafe/flat-white.jpg" alt="Káva a snídaně" loading="lazy">
             <div class="product-body"><h3>Breakfast set</h3><p>Káva, pečivo a malá ranní snídaně.</p><div class="product-meta"><strong>185 Kč</strong><span>morning</span></div></div>
           </article>
-          <article class="product">
+          <article class="product" data-ht-category="pastry breakfast">
             <img src="../../assets/images/bakery-cafe/interior.jpg" alt="Stůl v pekárně" loading="lazy">
             <div class="product-body"><h3>Office box</h3><p>Sada pečiva do kanceláře nebo na schůzku.</p><div class="product-meta"><strong>od 490 Kč</strong><span>order</span></div></div>
           </article>
@@ -589,7 +569,7 @@
       <div class="shell video-copy">
         <h2>Místo na snídani, kávu a krátkou pauzu</h2>
         <p>Fotky a video pomáhají hostovi pocítit atmosféru ještě před návštěvou. Pokud se video nenačte, sekce zůstane díky poster fotce pořád pěkná.</p>
-        <div class="cta-row"><a class="btn primary" href="#contact">Najít na mapě</a><a class="btn ghost" href="#order">Objednat podobný web</a></div>
+        <div class="cta-row"><a class="btn primary" href="#contact">Najít na mapě</a><a class="btn ghost" href="../../index.html?lead=1&amp;template=Zlat%C3%A1%20Pec#contacts">Objednat podobný web</a></div>
       </div>
     </section>
 
@@ -614,7 +594,7 @@
     <section class="gallery" id="gallery">
       <div class="shell">
         <div class="section-head">
-          <h2>Fotky produktů prodávají rychleji než dlouhý text</h2>
+          <h2>Vitrína a prostor</h2>
           <p>Pro reálného klienta sem přijdou skutečné fotky chleba, pečiva, kávy, vitríny, balení, týmu a interiéru.</p>
         </div>
         <div class="gallery-grid">
@@ -708,33 +688,14 @@
       </div>
     </section>
 
-    <section class="contact" id="contact">
-      <div class="shell order-grid">
-        <div class="map-card">
-          <p class="eyebrow">Demo location</p>
-          <h2>Zlatá Pec — demo pekárna</h2>
-          <p>Tady bude adresa vaší pekárny<br>Denně 7:00–19:00<br>+420 XXX XXX XXX</p>
-          <div class="cta-row"><a class="btn primary" href="#order">Připojit mapu k mé adrese</a><a class="btn ghost" href="#order">Přidat telefon</a></div>
-        </div>
-        <div class="text-panel">
-          <h2>Mapa, telefon a poptávka na jedno kliknutí</h2>
-          <p>V reálném projektu sem přijde adresa vaší pekárny, odkaz na Google Maps, telefon, e-mail a kontaktní tlačítka. Host rychle pochopí, kde vás najde a jak vás kontaktovat.</p>
-          <div class="feature-list">
-            <span>Otevřít mapu</span>
-            <span>Zavolat z telefonu</span>
-            <span>Napsat do messengeru</span>
-            <span>Nechat poptávku na web</span>
-          </div>
-        </div>
-      </div>
-    </section>
+    <section class="contact" id="contact"><div class="shell order-grid"><div class="map-card"><p class="eyebrow">Vzor lokality</p><h2>Zlatá Pec</h2><p>Vzorová otevírací doba: denně 7:00–19:00. Tato ukázka nemá skutečnou adresu pekárny.</p><div class="cta-row"><a class="btn primary" href="#menu">Zpět k nabídce</a></div></div><div class="text-panel"><h2>Vaše pekárna na této stránce</h2><p>Studio doplní vaši adresu, otevírací dobu, nabídku a způsob kontaktu. Poptávka se otevře v portfoliu Nikolaj Dev.</p><div class="cta-row"><a class="btn primary ht-studio-cta" href="../../index.html?lead=1&amp;template=Zlat%C3%A1%20Pec#contacts">Chci podobný web</a></div></div></div></section>
 
     <section class="final">
       <div class="shell">
         <h2>Takový web lze spustit rychle a postupně rozšiřovat</h2>
         <p>Další kategorie menu, sezónní nabídky, samostatné stránky, online objednávku nebo integrace lze přidat později. První krok je jasná vitrína, která funguje v mobilu.</p>
         <div class="cta-row">
-          <a class="btn primary" href="#order">Objednat podobný web</a>
+          <a class="btn primary" href="../../index.html?lead=1&amp;template=Zlat%C3%A1%20Pec#contacts">Objednat podobný web</a>
           <a class="btn light" href="../../index.html#catalog">Vrátit se do portfolia</a>
           <a class="btn ghost" href="https://t.me/pracehub" target="_blank" rel="noopener">Napsat na Telegram</a>
         </div>
@@ -753,7 +714,7 @@
     <a href="#menu">Menu</a>
     <a href="#order">Poptávka</a>
     <a href="#order">Volání</a>
-    <a href="#contact">Mapa</a>
+    <a href="#contact">Lokalita</a>
   </nav>
 
   <script>
@@ -820,6 +781,15 @@
   <script src="../../assets/js/demo-sale.js"></script>
   <script src="../../assets/js/web3forms-submit.js?v=web3forms-1"></script>
   <script src="../shared/demo-guide.js?v=1"></script>
+<script>
+ (()=>{const filters=[...document.querySelectorAll('[data-ht-filter]')], cards=[...document.querySelectorAll('[data-ht-category]')];filters.forEach(b=>b.addEventListener('click',()=>{filters.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));cards.forEach(c=>c.hidden=b.dataset.htFilter!=='all'&&!c.dataset.htCategory.split(' ').includes(b.dataset.htFilter));}));})();
+ </script>
+<script>
+   window.addEventListener('DOMContentLoaded',()=>{
+    const guide=document.querySelector('.nd-demo-guide, .nd-guide');const content=document.getElementById('menu');if(guide&&content)content.after(guide);
+   });
+   document.addEventListener('click',e=>{const link=e.target.closest('.demo-sale-popup a.btn.primary');if(!link)return;e.preventDefault();e.stopPropagation();location.href='../../index.html?lead=1&template=Zlat%C3%A1%20Pec#contacts';},true);
+ </script>
 </body>
 </html>
 

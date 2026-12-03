@@ -203,7 +203,7 @@ const projects = [
 const projectIds = new Set(projects.map((project) => project.id));
 const categoryProjectSkips = new Set(["bakery-cafe", "arakera-corporate", "tedition-eu", "restaurant-cafe", "renovation", "tours-guides", "delivery-fleet", "beauty-salon"]);
 siteCategories.forEach((category) => {
-  if (!category.demoUrl || projectIds.has(category.id) || categoryProjectSkips.has(category.id)) return;
+  if (category.quoteOnly || !category.demoUrl || projectIds.has(category.id) || categoryProjectSkips.has(category.id)) return;
   projects.push({
     id: category.id,
     group: "template",
@@ -666,7 +666,7 @@ function buildDetailsModal(project) {
         <h3>Klíčové prvky</h3>
         <ul>${featureList(project.features)}</ul>
         <div class="modal-meta stacked">
-          ${saleActive ? `<span>v akci od 5 000 Kč / ≈200 €</span><span>běžně od 10 000 Kč / ≈400 €</span>` : `<span>od 10 000 Kč / ≈400 €</span>`}
+          ${category.quoteOnly ? `<span>${category.price}</span>` : saleActive ? `<span>v akci od 5 000 Kč / ≈200 €</span><span>běžně od 10 000 Kč / ≈400 €</span>` : `<span>od 10 000 Kč / ≈400 €</span>`}
           <span>${project.timeline}</span>
         </div>
         <button class="btn primary" type="button" data-lead-project="${project.id}" data-sale-source="project_detail_sale">${saleActive ? "Chci takový web se slevou" : "Chci takový web"}</button>
@@ -855,7 +855,7 @@ function buildCategoryModal(category) {
         <ul>${featureList(category.features)}</ul>
         <div class="modal-actions-row">
           ${category.demoUrl ? `<a class="btn dark" href="${category.demoUrl}">Otevřít demo ↗</a>` : ""}
-          <button class="btn primary" type="button" data-lead-category="${category.id}" data-sale-source="category_detail_sale">${saleActive ? "Objednat se slevou -50 %" : "Objednat podobný web"}</button>
+          <button class="btn primary" type="button" data-lead-category="${category.id}" data-sale-source="category_detail_sale">${category.quoteOnly ? "Probrat projekt" : saleActive ? "Objednat se slevou -50 %" : "Objednat podobný web"}</button>
         </div>
       </div>
     </div>`;
@@ -877,12 +877,16 @@ function bindModalActions() {
   });
   modalContent.querySelectorAll("[data-lead-category]").forEach((button) => {
     const startPlan = pricingPlans.find((item) => item.key === "Start");
-    button.addEventListener("click", () => openSaleLead({
-      ...(siteCategories.find((item) => item.id === button.dataset.leadCategory) || {}),
+    button.addEventListener("click", () => {
+      const category = siteCategories.find((item) => item.id === button.dataset.leadCategory) || {};
+      if (category.quoteOnly) return openModal("lead", {title: category.title, sourceCta: "catalog_quote"});
+      openSaleLead({
+      ...category,
       selectedPackage: "Start",
       packagePrice: planDisplayPrice(startPlan),
       regularPrice: isSaleActive() ? startPlan.price : ""
-    }, button.dataset.saleSource || "category_modal_sale"));
+      }, button.dataset.saleSource || "category_modal_sale");
+    });
   });
   modalContent.querySelectorAll("[data-open-lead]").forEach((button) => {
     button.addEventListener("click", () => openModal("lead", packagePayloadFromButton(button)));
@@ -1053,9 +1057,19 @@ function openLeadFromUrl() {
   }, 120);
 }
 
+const catalogCardArtwork = {
+  "real-estate": "assets/img/catalog-card/real-estate.webp",
+  "restaurant-cafe": "assets/img/catalog-card/restaurant-cafe.webp",
+  "bakery-cafe": "assets/img/catalog-card/bakery-cafe.webp",
+  "renovation": "assets/img/catalog-card/renovation.webp",
+  "tedition-eu": "assets/img/catalog-card/tedition-eu.webp",
+  "product-catalog": "assets/img/catalog-card/product-catalog.webp"
+};
 function renderCategoryVisual(category, lazy = true) {
-  if (category.image) {
-    return `<img class="category-image" src="${category.image}" alt="${category.title}" ${lazy ? "loading=\"lazy\"" : ""}>`;
+  const curated = catalogCardArtwork[category.id];
+  const image = curated || category.image;
+  if (image) {
+    return `<img class="category-image${curated ? " category-image-curated" : ""}" src="${image}" alt="" decoding="async" ${lazy ? 'loading="lazy"' : ''}${curated ? ' width="720" height="540"' : ""}>`;
   }
   return `
     <div class="category-visual tone-${category.imageTone || "default"}" aria-hidden="true">
@@ -1080,9 +1094,9 @@ function renderCategories(filter = "all") {
   if (!categoryGrid) return;
   const saleActive = isSaleActive();
   const startPlan = pricingPlans.find((item) => item.key === "Start");
-  const referenceOrder = ["real-estate","product-catalog","restaurant-cafe"];
+  const referenceOrder = ["real-estate","product-catalog","restaurant-cafe","venue-finder","kitchen-planner","pet-grooming"];
   const rank = (category) => { const position = referenceOrder.indexOf(category.id); return position < 0 ? 99 : position; };
-  const list = (filter === "all" ? [...siteCategories] : siteCategories.filter((category) => category.filter === filter)).sort((a,b) => rank(a) - rank(b));
+  const list = (filter === "all" ? [...siteCategories] : siteCategories.filter((category) => filter === "new" ? category.newDemo === true : category.filter === filter)).sort((a,b) => rank(a) - rank(b));
   const limited = studioCatalogMore && filter === "all" && list.length > 6;
   if (studioCatalogMore) {
     studioCatalogMore.hidden = !limited;
@@ -1112,7 +1126,7 @@ function renderCategories(filter = "all") {
         <button class="nd-card-detail" type="button" data-category-details="${category.id}">Podrobnosti</button>
       </div>
       <div class="nd-card-foot">
-        <div class="nd-card-price">${saleActive ? "<del>10 000 Kč</del>" : ""}<strong>${saleActive ? "od 5 000 Kč / ≈200 €" : (category.price || "od 10 000 Kč / ≈400 €")}</strong><small>${category.timeline}</small></div>
+        <div class="nd-card-price">${saleActive && !category.quoteOnly ? "<del>10 000 Kč</del>" : ""}<strong>${category.quoteOnly ? category.price : saleActive ? "od 5 000 Kč / ≈200 €" : (category.price || "od 10 000 Kč / ≈400 €")}</strong><small>${category.timeline}</small></div>
         <div class="category-actions">
           ${category.demoUrl ? `<a class="btn dark" href="${category.demoUrl}" ${isExternalDemo ? 'target="_blank" rel="noopener"' : ""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.6"/></svg>Zobrazit demo</a>` : ""}
           <button class="btn primary" type="button" data-order-category="${category.id}">Poptat podobný web<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
@@ -1122,12 +1136,16 @@ function renderCategories(filter = "all") {
   `;
   }).join("");
   categoryGrid.querySelectorAll("[data-order-category]").forEach((button) => {
-    button.addEventListener("click", () => openSaleLead({
-      ...(siteCategories.find((item) => item.id === button.dataset.orderCategory) || {}),
+    button.addEventListener("click", () => {
+      const category = siteCategories.find((item) => item.id === button.dataset.orderCategory) || {};
+      if (category.quoteOnly) return openModal("lead", {title: category.title, sourceCta: "catalog_quote"});
+      openSaleLead({
+      ...category,
       selectedPackage: "Start",
       packagePrice: planDisplayPrice(startPlan, isSaleActive()),
       regularPrice: isSaleActive() ? startPlan.price : ""
-    }, "category_card_sale_button"));
+      }, "category_card_sale_button");
+    });
   });
   categoryGrid.querySelectorAll("[data-category-details]").forEach((button) => {
     button.addEventListener("click", () => openModal("category", siteCategories.find((item) => item.id === button.dataset.categoryDetails)));

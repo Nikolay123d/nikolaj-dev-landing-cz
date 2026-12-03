@@ -1,21 +1,75 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="cs">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Demo šablona webu od Nikolaj Dev.">
-  <title>Demo šablona | Nikolaj Dev</title>
-  <link rel="stylesheet" href="../shared/demo-template.css">
-  <link rel="stylesheet" href="../shared/demo-guide.css?v=1">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ukázkové nabídky. Ceny, snímky a parametry slouží jako příklady a nepatří ke skutečným inzerátům.">
+  <title>Nemovitosti v Praze · EstatePoint · Demo</title>
+  <link rel="stylesheet" href="estate-market.css?v=1">
+  <script defer src="estate-market.js?v=1"></script>
 </head>
 <body>
-  <div id="demo-root"></div>
-  <script>window.demoSlug = "real-estate";</script>
-  <script src="../shared/demo-configs.js"></script>
-  <script src="../shared/demo-template.js"></script>
-  <script src="../shared/demo-guide.js?v=1"></script>
+  <a class="skip" href="#main">Přejít na hlavní obsah</a>
+  <header class="estate-head"><div class="shell">
+    <a class="brand" href="#main"><span class="mark" aria-hidden="true">EP</span>EstatePoint</a>
+    <nav class="head-links" aria-label="Menu"><a href="#listings">Nabídka</a><a href="#services">Služby</a><a href="#lead">Kontakt</a><a class="btn btn-outline" href="#lead">Konzultace →</a></nav>
+    <details class="head-phone"><summary>Menu <span aria-hidden="true">⌄</span></summary><nav aria-label="Menu"><a href="#listings">Nabídka</a><a href="#services">Služby</a><a href="#lead">Kontakt</a></nav></details>
+  </div></header>
+  <main id="main">
+    <section class="hero" aria-labelledby="estate-title"><div class="hero-shell">
+      <div class="hero-copy"><span class="demo-label">Demo realitní kanceláře</span><h1 id="estate-title">Nemovitosti v Praze</h1><p>Vyberte lokalitu, porovnejte byty a domy, otevřete si detail a vyzkoušejte rezervaci prohlídky.</p>
+        <div class="hero-actions"><a class="btn btn-light" href="#listings">Prohlédnout nabídku <span aria-hidden="true">↓</span></a><a class="btn btn-outline" href="#lead">Konzultace</a></div>
+      </div>
+      <figure class="hero-media"><picture><source media="(max-width:760px)" srcset="assets/market/hero-mobile.webp">
+        <img src="assets/market/hero.webp" alt="Praha · rezidenční čtvrti" width="1480" height="1000" fetchpriority="high" decoding="async"></picture><button class="hero-video-toggle" type="button" aria-expanded="false" aria-controls="estate-video" data-open-label="Video nemovitosti" data-close-label="Zavřít video" hidden>Video nemovitosti</button><video id="estate-video" data-src="../../assets/videos/demo-media/real-estate/hero.mp4" aria-label="Video nemovitosti" controls playsinline preload="none" hidden></video><figcaption>Praha · rezidenční čtvrti</figcaption></figure>
+    </div></section>
+    <section class="section catalog shell" id="listings" aria-labelledby="estate-catalog">
+      <div class="section-head"><p class="eyebrow">Přehled nemovitostí</p><h2 id="estate-catalog">Byty a domy</h2><p>Ukázkové nabídky. Ceny, snímky a parametry slouží jako příklady a nepatří ke skutečným inzerátům.</p></div>
+      <div class="filterbar">
+        <div class="filter-tabs" role="group" aria-label="Přehled nemovitostí"><button type="button" data-estate-filter="all" aria-pressed="true">Vše</button><button type="button" data-estate-filter="sale" aria-pressed="false">Prodej</button><button type="button" data-estate-filter="rent" aria-pressed="false">Pronájem</button></div>
+        <div class="filter-options"><label>Lokalita<select id="estate-area"><option value="all">Všechny lokality</option><option value="praha2">Praha 2 · Vinohrady</option><option value="praha3">Praha 3 · Žižkov</option><option value="praha-zapad">Praha-západ</option></select></label><button type="button" class="btn btn-plain" data-estate-reset>Zrušit filtry</button></div>
+      </div>
+      <p class="count" id="estate-count" aria-live="polite" data-label="položky ve výpisu">3 položky ve výpisu</p>
+      <div class="cards"><article class="listing" id="vinohrady" data-offer="sale" data-area="praha2">
+        <div class="listing-photo"><img src="assets/market/vinohrady.webp" width="960" height="650" alt="Obývací pokoj ukázkového bytu na Vinohradech" decoding="async">
+          <div class="listing-tags"><span>Prodej</span><span>Demo</span></div></div>
+        <div class="listing-body"><p class="location">Praha 2 · Vinohrady</p><h3>Byt 3+kk s balkonem</h3><p class="listing-desc">Světlý obývací pokoj, balkon a prostor pro pracovní kout. Ukázka prodejní karty.</p>
+          <p class="facts"><span>3+kk</span><span>82 m²</span><span>4. patro</span></p><div class="listing-bottom"><strong class="price">15 900 000 Kč</strong>
+            <button type="button" class="btn btn-outline" data-estate-detail aria-haspopup="dialog" aria-label="Detail: Byt 3+kk s balkonem">Detail <span aria-hidden="true">→</span></button></div>
+        </div></article><article class="listing" id="zizkov" data-offer="rent" data-area="praha3">
+        <div class="listing-photo"><img src="assets/market/zizkov.webp" width="960" height="650" alt="Světlý interiér ukázkového bytu" decoding="async">
+          <div class="listing-tags"><span>Pronájem</span><span>Demo</span></div></div>
+        <div class="listing-body"><p class="location">Praha 3 · Žižkov</p><h3>Byt 2+kk u parku</h3><p class="listing-desc">Otevřená kuchyně a samostatná ložnice. Ukázka bytu pro dlouhodobý pronájem.</p>
+          <p class="facts"><span>2+kk</span><span>55 m²</span><span>2. patro</span></p><div class="listing-bottom"><strong class="price">32 000 Kč / měs.</strong>
+            <button type="button" class="btn btn-outline" data-estate-detail aria-haspopup="dialog" aria-label="Detail: Byt 2+kk u parku">Detail <span aria-hidden="true">→</span></button></div>
+        </div></article><article class="listing" id="west" data-offer="sale" data-area="praha-zapad">
+        <div class="listing-photo"><img src="assets/market/west.webp" width="960" height="650" alt="Ukázkový rodinný dům" decoding="async">
+          <div class="listing-tags"><span>Prodej</span><span>Demo</span></div></div>
+        <div class="listing-body"><p class="location">Praha-západ</p><h3>Rodinný dům se zahradou</h3><p class="listing-desc">Dům se zahradou a garáží za městem. Ukázka prezentace rodinného domu.</p>
+          <p class="facts"><span>5+kk</span><span>148 m²</span><span>Garáž</span></p><div class="listing-bottom"><strong class="price">24 500 000 Kč</strong>
+            <button type="button" class="btn btn-outline" data-estate-detail aria-haspopup="dialog" aria-label="Detail: Rodinný dům se zahradou">Detail <span aria-hidden="true">→</span></button></div>
+        </div></article></div>
+      <div class="empty" id="estate-empty" hidden><strong>Pro zadané filtry tu nic není</strong><p>Vyberte jinou lokalitu nebo zrušte filtry.</p><button type="button" class="btn btn-outline" data-estate-reset>Zrušit filtry</button></div>
+    </section>
+    <section class="section services" id="services" aria-labelledby="service-heading"><div class="shell">
+      <div class="section-head"><p class="eyebrow">Pro majitele i zájemce</p><h2 id="service-heading">S čím pomůže makléř</h2></div>
+      <div class="service-grid"><article class="service"><p class="service-index" aria-hidden="true">01</p><h3>Prodej</h3><p>Odhad ceny, příprava fotek a popisu nemovitosti, organizace prohlídek.</p></article><article class="service"><p class="service-index" aria-hidden="true">02</p><h3>Koupě</h3><p>Výběr podle rozpočtu a lokality, porovnání možností a doprovod na prohlídky.</p></article><article class="service"><p class="service-index" aria-hidden="true">03</p><h3>Pronájem</h3><p>Příprava inzerátu, domluva podmínek a organizace předání nemovitosti.</p></article></div>
+    </div></section>
+    <section class="section shell contact-grid" id="lead" aria-labelledby="lead-heading">
+      <div class="contact-copy"><p class="eyebrow">Další krok</p><h2 id="lead-heading">Probereme vaši situaci</h2><p>Formulář ukazuje, jak návštěvník kontaktuje makléře. Tady funguje pouze v demo režimu: údaje se neodesílají ani neukládají.</p>
+        <a class="btn btn-outline" href="../../index.html?lead=1&amp;template=Demo%20web%20pro%20reality%20/%20pron%C3%A1jem#contacts">Chci podobný web od Nikolaj Dev <span aria-hidden="true">→</span></a>
+      </div>
+      <form class="lead-form" id="estate-form" action="#lead"><fieldset disabled>
+        <div class="field-row"><label>Jméno<input required name="demo_name" placeholder="Demo" maxlength="70"></label><label>E-mail (nepovinný)<input type="email" name="demo_email" placeholder="test@example.com" maxlength="100"></label></div>
+        <label>Co vás zajímá?<select name="demo_topic" id="estate-topic"><option value="">Obecná konzultace</option><option value="vinohrady">Byt 3+kk s balkonem</option><option value="zizkov">Byt 2+kk u parku</option><option value="west">Rodinný dům se zahradou</option></select></label>
+        <label>Poznámka<textarea name="demo_message" rows="3" maxlength="400"></textarea></label>
+        <p class="form-note">Nezadávejte skutečné kontaktní údaje. Použijte např. „Demo“ a test@example.com.</p><button type="submit" class="btn">Vyzkoušet demo formulář</button>
+        <p id="estate-status" class="form-result" role="status" hidden>Demo poptávka byla zpracována na této stránce. Nic se neodeslalo.</p>
+      </fieldset></form>
+    </section>
+  </main>
+  <footer class="foot"><div class="shell"><strong>EstatePoint</strong><small>Demonstrační web, nikoliv skutečná realitní kancelář.</small><a href="preview.html">Zpět k přehledu šablony →</a><a href="../../index.html#catalog">Portfolio Nikolaj Dev →</a></div></footer>
+  <dialog id="object-detail" aria-labelledby="object-title"><button type="button" class="dialog-close" aria-label="Zavřít">×</button>
+    <img class="dialog-image" alt="" width="960" height="440"><div class="dialog-body"><span class="demo-label">Demo</span><p class="location"></p>
+      <h2 id="object-title"></h2><p class="listing-desc"></p><p class="facts"></p><strong class="price"></strong><button type="button" class="btn" data-estate-visit>Domluvit prohlídku · demo →</button></div></dialog>
 </body>
 </html>
-
-
-

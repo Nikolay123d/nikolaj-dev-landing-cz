@@ -312,8 +312,62 @@ window.siteCategories = [
     image: "assets/images/categories/bug-fixing.jpg",
     features: ["Chyby", "Formuláře", "Responzivita", "Deploy"],
     demoUrl: "demos/bug-fixing/index.html"
+  },
+  {
+    "id": "venue-finder",
+    "filter": "b2b",
+    "title": "Katalog prostor pro akce",
+    "badge": "Nové interaktivní demo",
+    "status": "Funkční demo",
+    "description": "Vyhledávání podle typu akce, čtvrti a počtu hostů. Detail prostoru a uložený výběr.",
+    "price": "Cena po upřesnění",
+    "timeline": "Podle zadání",
+    "image": "assets/images/restaurant-cafe/hero-food.jpg",
+    "features": [
+      "Filtry",
+      "Detail prostoru",
+      "Uložený výběr"
+    ],
+    "demoUrl": "demos/venue-finder/index.html",
+    "newDemo": true,
+    "quoteOnly": true
+  },
+  {
+    "id": "kitchen-planner",
+    "filter": "mvp",
+    "title": "Konfigurátor kuchyně",
+    "badge": "Nové interaktivní demo",
+    "status": "Funkční demo",
+    "description": "Výběr dispozice, materiálu a šířky mění náhled. Volby se promítnou do shrnutí zadání.",
+    "price": "Cena po upřesnění",
+    "timeline": "Podle zadání",
+    "image": "demos/kitchen-planner/thumbnail.svg",
+    "features": [
+      "Interaktivní náhled",
+      "Výběr povrchů",
+      "Shrnutí zadání"
+    ],
+    "demoUrl": "demos/kitchen-planner/index.html",
+    "newDemo": true,
+    "quoteOnly": true
+  },
+  {
+    "id": "pet-grooming",
+    "filter": "services",
+    "title": "Psí salon Tlapka",
+    "badge": "Nové interaktivní demo",
+    "status": "Funkční demo",
+    "description": "Nabídka péče, odpovědi před první návštěvou a ukázka rezervace podle velikosti psa a typu služby.",
+    "price": "Cena po upřesnění",
+    "timeline": "Podle zadání",
+    "image": "demos/pet-grooming/hero.webp",
+    "features": [
+      "Služby",
+      "Výběr péče",
+      "Demo rezervace"
+    ],
+    "demoUrl": "demos/pet-grooming/index.html",
+    "newDemo": true,
+    "quoteOnly": true
   }
 ];
-
-
-

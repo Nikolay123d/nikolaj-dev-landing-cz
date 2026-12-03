@@ -92,7 +92,6 @@
     : [cfg.image].filter(Boolean);
   const image = cfg.heroImage || galleryImages[0] || cfg.image;
   const ambientImage = cfg.ambientImage || galleryImages[Math.min(7, galleryImages.length - 1)] || image;
-  const secondImage = galleryImages[2] || image;
   const thirdImage = galleryImages[4] || ambientImage;
   const heroVideo = cfg.heroVideo || cfg.video || "../../assets/videos/portfolio-hero-tech.mp4";
   const ambientVideo = cfg.ambientVideo || cfg.video || heroVideo;
@@ -126,7 +125,7 @@
   document.documentElement.style.setProperty("--bg", cfg.bg);
 
   const cardMarkup = (items, className = "") => items.map((item, index) => `
-    <article class="card offer-card ${className}">
+    <article class="card offer-card ${className}"${className.startsWith("offer-") ? ` id="offer-${index + 1}"` : ""}>
       <span class="card-index">${String(index + 1).padStart(2, "0")}</span>
       <h3>${item.title}</h3>
       <p>${item.text}</p>
@@ -134,88 +133,105 @@
     </article>
   `).join("");
 
-  const imageStack = (variant = "stack") => `
-    <div class="hero-visual ${variant}">
-      <img class="hero-thumb hero-thumb-main" src="${image}" alt="${cfg.imageAlt}" loading="eager">
-      <img class="hero-thumb hero-thumb-secondary" src="${secondImage}" alt="${cfg.imageAlt}" loading="eager">
-      <div class="hero-floating-card">
-        <strong>${cfg.info[1]?.value || "3–7 dní"}</strong>
-        <span>${cfg.businessType}</span>
-      </div>
-    </div>
-  `;
+  const isCzech = document.documentElement.lang === "cs";
+  const trade = {
+    "clinic-doctor": ["care", ["První návštěva", "Vybrat péči", "Ukázka objednání"], ["Первый визит", "Выбрать направление", "Открыть запись"]],
+    "law-accounting": ["brief", ["První konzultace", "Vybrat službu", "Přejít k poptávce"], ["Первая консультация", "Выбрать услугу", "Открыть запрос"]],
+    "auto-service": ["dispatch", ["Servisní příjem", "Najít servis", "Otevřít objednání"], ["Приём автомобиля", "Найти услугу", "Открыть запись"]],
+    "cleaning": ["care", ["Výběr úklidu", "Porovnat typy úklidu", "Přejít k poptávce"], ["Выбор уборки", "Сравнить виды уборки", "Открыть запрос"]],
+    "real-estate": ["visual", ["Výběr nemovitosti", "Prohlédnout možnosti", "Přejít ke konzultaci"], ["Выбор недвижимости", "Посмотреть варианты", "Открыть консультацию"]],
+    "product-catalog": ["directory", ["Přehled sortimentu", "Otevřít katalog", "Poptávka produktu"], ["Обзор ассортимента", "Открыть каталог", "Запрос по товару"]],
+    "education": ["directory", ["Průvodce výběrem", "Prohlédnout program", "Otevřít přihlášení"], ["Выбор программы", "Посмотреть программу", "Открыть заявку"]],
+    "personal-brand": ["visual", ["Portfolio specialisty", "Prohlédnout práci", "Přejít ke kontaktu"], ["Портфолио специалиста", "Посмотреть работы", "Перейти к контакту"]],
+    "event-photo": ["visual", ["Fotografické portfolio", "Prohlédnout galerii", "Poptávka termínu"], ["Портфолио фотографа", "Открыть галерею", "Запросить дату"]],
+    "fitness": ["dispatch", ["Tréninkový plán", "Vybrat formu tréninku", "Přejít k zápisu"], ["План тренировок", "Выбрать формат", "Открыть запись"]],
+    "hotel-apartment": ["visual", ["Výběr ubytování", "Prohlédnout ubytování", "Přejít k poptávce termínu"], ["Выбор размещения", "Посмотреть варианты", "Запросить даты"]],
+    "recruitment": ["directory", ["Pracovní nabídky", "Prohlédnout možnosti", "Přejít k reakci"], ["Варианты работы", "Посмотреть направления", "Открыть отклик"]],
+    "start-landing": ["brief", ["Připraveno pro rychlý start", "Prohlédnout nabídku", "Otevřít poptávku"], ["Старт страницы", "Посмотреть предложение", "Открыть запрос"]],
+    "business-website": ["brief", ["Přehled pro zákazníka", "Prohlédnout služby", "Přejít k poptávce"], ["Обзор для клиента", "Посмотреть услуги", "Открыть запрос"]],
+    "mvp-platform": ["brief", ["Rozsah prototypu", "Prohlédnout funkce", "Popsat projekt"], ["Состав прототипа", "Посмотреть функции", "Описать проект"]],
+    "project-rescue": ["dispatch", ["Přehled auditu", "Prohlédnout oblasti auditu", "Popsat problém"], ["Обзор аудита", "Посмотреть направления", "Описать проблему"]],
+    "bug-fixing": ["dispatch", ["Příjem technického problému", "Prohlédnout typy problémů", "Popsat problém"], ["Приём техзапроса", "Посмотреть виды проблем", "Описать проблему"]]
+  };
+  const [industry, labelsCs, labelsRu] = trade[cfg.slug] || trade["start-landing"];
+  const [task, explore, act] = isCzech ? labelsCs : labelsRu;
+  document.body.dataset.industry = industry;
+  const editorialCopy = {
+    "clinic-doctor": [["Péče a první návštěva", "Vyberte oblast péče, podívejte se, jak první návštěva probíhá, nebo si otevřete ukázku objednání."], ["Направления помощи и первый визит", "Выберите направление, посмотрите порядок первого визита или откройте демонстрационную форму записи."]],
+    "law-accounting": [["Právní a účetní konzultace", "Projděte oblasti konzultací a zjistěte, jak připravit dotaz k prvnímu rozhovoru."], ["Юридические и бухгалтерские консультации", "Выберите направление и посмотрите, как подготовить вопрос к первой консультации."]],
+    "auto-service": [["Servis a diagnostika vozu", "Prohlédněte servisní služby, postup příjmu a ukázku objednání s popisem závady."], ["Сервис и диагностика автомобиля", "Посмотрите виды работ, порядок приёма машины и форму, в которой можно описать неисправность."]],
+    "cleaning": [["Úklid podle typu prostoru", "Porovnejte pravidelný, generální a kancelářský úklid. V ukázce poptávky lze popsat prostor a rozsah práce."], ["Уборка дома, квартиры или офиса", "Сравните регулярную, генеральную и офисную уборку. В форме показано, как указать тип помещения и объём работ."]],
+    "product-catalog": [["Katalog produktů na jednom místě", "Projděte si prezentaci sortimentu a podívejte se, jak může zákazník poptat zajímavý produkt bez nákupního košíku."], ["Ассортимент в одном каталоге", "Посмотрите подачу товаров и путь от просмотра к запросу по позиции, без полноценного магазина и корзины."]],
+    "education": [["Programy a způsob výuky", "Prohlédněte nabídku, zjistěte, jak je výuka uspořádaná, a otevřete ukázku formuláře pro zájemce."], ["Учебные программы и форматы занятий", "Посмотрите варианты обучения, структуру программы и пример заявки от будущего ученика."]],
+    "personal-brand": [["Portfolio, služby a spolupráce", "Seznamte se s přístupem specialisty, projděte ukázky a přejděte k poptávce spolupráce."], ["Работы, услуги и сотрудничество", "Познакомьтесь со специалистом, откройте примеры работ и посмотрите, как отправить запрос на сотрудничество."]],
+    "event-photo": [["Focení pro události a portréty", "Nejdřív si projděte styl práce v galerii, potom se podívejte na možnosti focení a ukázku poptávky termínu."], ["Фотосъёмка событий и портретов", "Сначала оцените стиль по галерее, затем посмотрите форматы съёмки и пример запроса даты."]],
+    "fitness": [["Trénink podle vašeho cíle", "Porovnejte individuální trénink, skupinové lekce a online vedení. Potom si prohlédněte ukázku zápisu."], ["Тренировки под вашу цель", "Сравните персональные занятия, групповой формат и онлайн-сопровождение, затем откройте пример записи."]],
+    "hotel-apartment": [["Pokoje, vybavení a pobyt", "Prohlédněte si prezentaci ubytování, podmínky pobytu a ukázku poptávky termínu."], ["Номера, удобства и проживание", "Откройте фотографии, условия размещения и пример запроса на нужные даты."]],
+    "recruitment": [["Pracovní nabídky a první krok", "Projděte směry spolupráce, požadavky a ukázku reakce na nabídku. Nejde o inzerát skutečných volných míst."], ["Варианты работы и первый шаг", "Посмотрите направления сотрудничества, условия и пример отклика. Это демонстрация, а не список действующих вакансий."]],
+    "start-landing": [["Představte nabídku na jedné stránce", "Jasný první dojem, kompaktní přehled a cesta k poptávce. Vyzkoušejte si, jak zákazník projde celou stránku."], ["Одно предложение на одной странице", "Короткое знакомство, обзор услуги и понятный переход к заявке. Посмотрите, как клиент пройдёт этот путь."]],
+    "business-website": [["Služby firmy v uceleném přehledu", "Zákazník najde vhodnou službu, projde postup spolupráce a může otevřít poptávku."], ["Услуги компании в понятной структуре", "Клиент может найти подходящую услугу, посмотреть порядок работы и перейти к запросу."]],
+    "mvp-platform": [["Prototyp s jasným rozsahem", "Projděte možnosti uživatelských rolí, dat a administrace. O skutečném rozsahu rozhoduje až zadání."], ["Прототип с понятным объёмом", "Посмотрите варианты ролей, работы с данными и администрирования. Конкретный объём определяется после обсуждения задачи."]],
+    "project-rescue": [["Nejdřív zjistit stav projektu", "Projděte, co se dá posoudit na rozpracovaném webu a jak přejít od zjištění k plánu oprav."], ["Сначала понять состояние проекта", "Посмотрите, что можно проверить на незавершённом сайте и как перейти от найденных проблем к плану исправлений."]],
+    "bug-fixing": [["Opravy konkrétních chyb webu", "Vyberte typ závady a podívejte se, jak předat popis problému, místo kde vzniká, a očekávaný výsledek."], ["Точечное исправление ошибок сайта", "Выберите тип проблемы и посмотрите, как передать её описание, место возникновения и ожидаемый результат."]]
+  };
+  const displayCopy = editorialCopy[cfg.slug]?.[isCzech ? 0 : 1] || [cfg.title, cfg.subtitle];
 
+  const galleryFirst = ["personal-brand", "event-photo"].includes(cfg.slug);
+  const target = galleryFirst ? "#examples" : "#offers";
+  const stepLabels = isCzech ? ["Přehled", "Jak to funguje", "Kontakt"] : ["Обзор", "Как это работает", "Контакты"];
+  const guideLabel = isCzech ? "Rychlá navigace v ukázce" : "Быстрая навигация по демо";
+  const demoImageLabel = isCzech ? "Ilustrační fotografie" : "Иллюстративное фото";
+  const media = (extra = "") => `
+    <figure class="industry-image ${extra}">
+      <img src="${image}" alt="" decoding="async" fetchpriority="high">
+      <figcaption>${demoImageLabel} · ${cfg.brand}</figcaption>
+    </figure>`;
+  const industryLinks = () => `
+    <div class="industry-actions">
+      <a class="btn primary" href="#request">${act}</a>
+      <a class="btn soft" href="${target}">${explore}</a>
+    </div>`;
+  const industryPath = () => `
+    <nav class="industry-path" aria-label="${guideLabel}">
+      ${[target, "#process", "#contact"].map((id, i) => `<a href="${id}"><span>0${i + 1}</span>${stepLabels[i]}<svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h9m-4-4 4 4-4 4"/></svg></a>`).join("")}
+    </nav>`;
+  const industryOverview = (className = "") => `
+    <aside class="industry-overview ${className}" aria-label="${task}">
+      <p class="industry-kicker">${task}</p>
+      ${cfg.offers.slice(0, 3).map((item, index) => `<a href="#offer-${index + 1}"><span>0${index + 1}</span><strong>${item.title}</strong><svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h9m-4-4 4 4-4 4"/></svg></a>`).join("")}
+    </aside>`;
   const heroPanel = () => {
-    const saleActive = isSaleActive();
-    const chips = cfg.chips.map((chip) => `<span>${chip}</span>`).join("");
-    const actions = `
-      <div class="hero-actions">
-        <a class="btn primary" href="#request">Nechat poptávku</a>
-        <a class="btn soft" href="#offers">Zobrazit strukturu</a>
-        <a class="btn telegram" href="https://t.me/pracehub" target="_blank" rel="noopener">Telegram</a>
-      </div>
-    `;
+    const chips = cfg.chips.slice(0, 3).map((chip) => `<span>${chip}</span>`).join("");
     const content = `
-      <p class="eyebrow">${cfg.heroLabel}</p>
-      ${saleActive ? `<div class="sale-demo-chip"><strong>-50%</strong><span>akce na podobný web</span><b data-sale-countdown>03:00:00</b></div>` : ""}
-      <h1>${cfg.title}</h1>
-      <p>${cfg.subtitle}</p>
-      ${actions}
-      <div class="chips">${chips}</div>
-    `;
-
-    if (["appointment", "search", "booking", "dashboard", "audit", "terminal"].includes(heroMode)) {
-      const panelTitle = {
-        appointment: "Rychlé objednání",
-        search: "Výběr objektu",
-        booking: "Zkontrolovat termíny",
-        dashboard: "MVP scope",
-        audit: "Audit board",
-        terminal: "Bug report"
-      }[heroMode];
-      return `
-        <section class="hero hero-panel">
-          <div class="hero-media" aria-hidden="true">
-            <img src="${image}" alt="">
-            <video class="hero-video" muted loop playsinline preload="none" poster="${image}" data-src="${heroVideo}"></video>
-          </div>
-          <div class="wrap hero-grid">
-            <div class="hero-content">${content}</div>
-            <aside class="hero-side-panel">
-              <span>${panelTitle}</span>
-              <h2>${cfg.brand}</h2>
-              ${cfg.info.map((item) => `<div><small>${item.label}</small><strong>${item.value}</strong></div>`).join("")}
-              <a class="btn primary full" href="#request">Vyplnit poptávku</a>
-            </aside>
-          </div>
-        </section>
-      `;
+      <div class="industry-copy">
+        <p class="industry-kicker">${cfg.brand} <span aria-hidden="true">/</span> ${task}</p>
+        <h1>${displayCopy[0]}</h1>
+        <p class="industry-deck">${displayCopy[1]}</p>
+        ${industryLinks()}
+        ${chips ? `<div class="industry-chips">${chips}</div>` : ""}
+      </div>`;
+    if (industry === "visual") {
+      return `<section class="hero industry-hero industry-visual">
+        <div class="wrap industry-visual-inner">${media()}${content}</div>
+        <div class="wrap">${industryPath()}</div>
+      </section>`;
     }
-
-    if (["catalog", "program", "corporate"].includes(heroMode)) {
-      return `
-        <section class="hero hero-showcase">
-          <div class="hero-media" aria-hidden="true">
-            <img src="${image}" alt="">
-            <video class="hero-video" muted loop playsinline preload="none" poster="${image}" data-src="${heroVideo}"></video>
-          </div>
-          <div class="wrap hero-grid">
-            <div class="hero-content">${content}</div>
-            ${imageStack("cards")}
-          </div>
-        </section>
-      `;
+    if (industry === "directory") {
+      return `<section class="hero industry-hero industry-directory">
+        <div class="wrap industry-intro">${content}${media()}</div>
+        <div class="wrap">${industryOverview("industry-directory-grid")}</div>
+      </section>`;
     }
-
-    return `
-      <section class="hero hero-${heroMode}">
-        <div class="hero-media" aria-hidden="true">
-          <img src="${image}" alt="">
-          <video class="hero-video" muted loop playsinline preload="none" poster="${image}" data-src="${heroVideo}"></video>
-        </div>
-        <div class="wrap hero-content">${content}</div>
-      </section>
-    `;
+    if (industry === "dispatch") {
+      return `<section class="hero industry-hero industry-dispatch">
+        <div class="wrap industry-intro">${content}<div class="industry-stack">${media()}${industryOverview()}</div></div>
+        <div class="wrap">${industryPath()}</div>
+      </section>`;
+    }
+    return `<section class="hero industry-hero industry-${industry}">
+      <div class="wrap industry-intro">${content}${media()}</div>
+      <div class="wrap">${industryPath()}</div>
+    </section>`;
   };
 
   const nav = () => `
@@ -236,7 +252,7 @@
           <a href="#process">Postup</a>
           <a href="#request">Poptávka</a>
         </div>
-        <a class="btn primary" href="#request">Nechat poptávku</a>
+        <a class="btn primary" href="#request">${act}</a>
       </div>
     </nav>
   `;
@@ -326,7 +342,7 @@
   `;
 
   const gallery = (variant = "photo-gallery") => `
-    <section class="gallery-section ${variant}">
+    <section id="examples" class="gallery-section ${variant}">
       <div class="wrap">
         <div class="section-head">
           <div><p class="kicker">Vizuální prezentace</p><h2>${galleryTitle()}</h2></div>
@@ -451,7 +467,7 @@
   `;
 
   const layoutSections = {
-    clean: [infoStrip("minimal"), intro("split"), offers("compact"), prices("soft-band"), process("board"), gallery("clinic-gallery"), request(), contact(), finalCta()],
+    clean: [infoStrip("minimal"), offers("compact"), process("board"), intro("split"), prices("soft-band"), gallery("clinic-gallery"), request(), contact(), finalCta()],
     editorial: [intro("banner"), offers("lane"), process("board"), prices(), gallery("editorial-gallery"), request(), contact(), finalCta()],
     garage: [infoStrip("dark-strip"), offers("lane"), gallery("garage-gallery"), prices(), process("board"), request(), contact(), finalCta()],
     fresh: [infoStrip("minimal"), offers("grid"), intro("banner"), gallery("fresh-gallery"), prices(), process("split"), request(), contact(), finalCta()],

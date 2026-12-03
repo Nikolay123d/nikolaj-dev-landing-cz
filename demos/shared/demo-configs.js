@@ -1,10 +1,30 @@
 (function () {
   function demo(data) {
     const mediaSlug = data.mediaSlug || data.slug;
-    const galleryImages = data.galleryImages || Array.from({ length: 15 }, (_, index) => {
-      const number = String(index + 1).padStart(2, "0");
+    const selectedMedia = {
+      "clinic-doctor": [0, 7, 8, 5],
+      "law-accounting": [0, 3, 5, 6, 10],
+      "auto-service": [1, 2, 5, 15, 0],
+      cleaning: [7, 1, 3, 8, 14],
+      "real-estate": [0, 1, 3, 4, 5, 11],
+      "product-catalog": [4, 1, 2, 5, 12],
+      education: [2, 1, 3, 5, 10],
+      "personal-brand": [1, 2, 3, 7, 12],
+      "event-photo": [1, 5, 9, 10, 12],
+      fitness: [0, 1, 2],
+      "hotel-apartment": [0, 3, 4, 8, 14],
+      recruitment: [0, 4, 3],
+      "start-landing": [0],
+      "business-website": [5, 6, 7, 12, 0],
+      "mvp-platform": [12, 1, 4, 8, 11],
+      "project-rescue": [3, 2, 5, 8, 15],
+      "bug-fixing": [1, 0, 7, 11, 14]
+    };
+    const galleryImages = data.galleryImages || [...new Set((selectedMedia[mediaSlug] || [0, 1, 2]).map((index) => {
+      if (!index) return data.image;
+      const number = String(index).padStart(2, "0");
       return `../../assets/images/demo-media/${mediaSlug}/photo-${number}.jpg`;
-    });
+    }).filter(Boolean))];
     const layouts = {
       "clinic-doctor": "clean",
       "law-accounting": "editorial",
@@ -27,7 +47,7 @@
     return {
       layout: data.layout || layouts[mediaSlug] || "classic",
       heroImage: data.heroImage || galleryImages[0],
-      ambientImage: data.ambientImage || galleryImages[7] || galleryImages[0],
+      ambientImage: data.ambientImage || galleryImages[1] || galleryImages[0],
       heroVideo: data.heroVideo || `../../assets/videos/demo-media/${mediaSlug}/hero.mp4`,
       ambientVideo: data.ambientVideo || `../../assets/videos/demo-media/${mediaSlug}/atmosphere.mp4`,
       galleryImages,

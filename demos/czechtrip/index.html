@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CzechTrip — jednodenní výlety po Česku z Prahy</title>
+<title>CzechTrip · Ukázka jednodenních výletů</title>
 <meta name="description" content="Jednodenní skupinové výlety po Česku a Evropě: zámky, jeskyně, historická města a hotový program bez složité přípravy trasy.">
 <meta property="og:title" content="CzechTrip — víkendové výlety po Česku">
 <meta property="og:description" content="Vyberte výlet, pošlete poptávku a dostanete detaily v messengeru. Demo prototyp webu pro organizátora výletů.">
@@ -399,8 +399,9 @@ footer li a:hover{color:var(--gold)}
 </style>
   <link rel="stylesheet" href="../shared/demo-standalone.css?v=mobile-20261203">
   <link rel="stylesheet" href="../shared/demo-guide.css?v=1">
+  <link rel="stylesheet" href="hospitality.css?v=20261203-1">
 </head>
-<body class="nd-trip">
+<body class="nd-trip hospitality-site hospitality-trip">
 <div class="nd-demo-bar" aria-label="Demo controls">
   <a href="../../index.html#work">← Zpět do portfolia</a>
   <a class="order" href="../../index.html?lead=1&template=CzechTrip%20Tours%20Landing#contacts">Objednat podobný web</a>
@@ -421,10 +422,10 @@ footer li a:hover{color:var(--gold)}
       </nav>
       <div class="hdr-r">
         <div class="msg-row">
-          <a href="https://t.me/czechtrip_demo" class="mi mi-tg" title="Telegram" target="_blank"><svg viewBox="0 0 24 24" fill="white"><path d="M11.944 0A12 12 0 1 0 24 12 12 12 0 0 0 11.944 0zm5.952 7.338-2.021 9.52c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.884.7z"/></svg></a>
-          <a href="https://wa.me/420777000000" class="mi mi-ms" title="WhatsApp" target="_blank"><svg viewBox="0 0 24 24" fill="white"><path d="M11.4.002C8.9-.034 3.245.639 1.035 6.143c-1.006 2.5-1.065 5.744-.977 7.71.088 1.97.32 5.669 3.051 7.675v3.122s-.019.87.538.87c.48 0 1.597-1.22 2.246-2.003 2.36.322 4.226.085 4.447.071 4.887-.552 7.797-3.18 8.165-7.112l.002-.035c.098-1.076.158-3.738-.43-5.824-.78-2.809-2.63-4.783-7.66-4.614l-.019.999c4.474-.147 5.988 1.454 6.647 3.79.524 1.881.464 4.356.375 5.337-.316 3.372-2.798 5.625-7.15 6.11-.179.02-1.888.242-4.1-.076l-.426-.065-.364.367s-1.055 1.19-1.532 1.72v-2.523l-.264-.177C2.885 14.033 2.624 11 2.545 9.15c-.078-1.78.007-4.838.894-7.062C5.108 2.5 7.83 1.013 11.402.998z"/></svg></a>
+          <a href="#flow" class="mi mi-tg" title="Telegram" target="_blank"><svg viewBox="0 0 24 24" fill="white"><path d="M11.944 0A12 12 0 1 0 24 12 12 12 0 0 0 11.944 0zm5.952 7.338-2.021 9.52c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.884.7z"/></svg></a>
+          <a href="#flow" class="mi mi-ms" title="WhatsApp" target="_blank"><svg viewBox="0 0 24 24" fill="white"><path d="M11.4.002C8.9-.034 3.245.639 1.035 6.143c-1.006 2.5-1.065 5.744-.977 7.71.088 1.97.32 5.669 3.051 7.675v3.122s-.019.87.538.87c.48 0 1.597-1.22 2.246-2.003 2.36.322 4.226.085 4.447.071 4.887-.552 7.797-3.18 8.165-7.112l.002-.035c.098-1.076.158-3.738-.43-5.824-.78-2.809-2.63-4.783-7.66-4.614l-.019.999c4.474-.147 5.988 1.454 6.647 3.79.524 1.881.464 4.356.375 5.337-.316 3.372-2.798 5.625-7.15 6.11-.179.02-1.888.242-4.1-.076l-.426-.065-.364.367s-1.055 1.19-1.532 1.72v-2.523l-.264-.177C2.885 14.033 2.624 11 2.545 9.15c-.078-1.78.007-4.838.894-7.062C5.108 2.5 7.83 1.013 11.402.998z"/></svg></a>
           <a href="https://www.facebook.com/" class="mi mi-fb" title="Facebook" target="_blank"><svg viewBox="0 0 24 24" fill="white"><path d="M24 12.073C24 5.404 18.627 0 12 0S0 5.404 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.79-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.93-1.956 1.885v2.272h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg></a>
-          <a href="https://wa.me/420777000000" class="mi mi-wa" title="WhatsApp" target="_blank"><svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg></a>
+          <a href="#flow" class="mi mi-wa" title="WhatsApp" target="_blank"><svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg></a>
         </div>
         <a href="#" class="btn btn-gold btn-sm" onclick="openBook(null,event)">Rezervovat</a>
         <button class="ham" id="ham" aria-label="Otevřít navigaci"><span></span><span></span><span></span></button>
@@ -443,72 +444,21 @@ footer li a:hover{color:var(--gold)}
   <div class="mm-sub">
     <a href="#" class="btn btn-gold btn-full" onclick="closeMM();openBook(null,event)">Rezervovat místo</a>
     <div class="mm-msgs">
-      <a href="https://t.me/czechtrip_demo" class="mm-msg" target="_blank">Telegram</a>
+      <a href="#flow" class="mm-msg" target="_blank">Telegram</a>
       <a href="https://www.facebook.com/" class="mm-msg" target="_blank">Facebook</a>
-      <a href="https://wa.me/420777000000" class="mm-msg" target="_blank">WhatsApp</a>
+      <a href="#flow" class="mm-msg" target="_blank">WhatsApp</a>
     </div>
   </div>
 </div>
 
 <!-- ══ HERO ══ -->
-<section id="hero">
-  <div class="hero-scene">
-    <video class="hero-video-bg" autoplay muted loop playsinline preload="metadata" poster="../../assets/img/czechtrip/preview.svg" data-video-src="../../assets/videos/czechtrip-hero.mp4"></video>
-    <div class="hero-photo-grid" aria-hidden="true">
-      <div class="hero-photo big" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Lednice_%28Eisgrub%29_-_z%C3%A1mek.JPG/960px-Lednice_%28Eisgrub%29_-_z%C3%A1mek.JPG')"></div>
-      <div class="hero-photo" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Propast_Macocha_02.jpg/640px-Propast_Macocha_02.jpg')"></div>
-      <div class="hero-photo" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Historic_Centre_of_%C4%8Cesk%C3%BD_Krumlov-111747.jpg/800px-Historic_Centre_of_%C4%8Cesk%C3%BD_Krumlov-111747.jpg')"></div>
-    </div>
-    <div class="hero-route-card">
-      <span class="route-pill">Nejbližší výlet</span>
-      <div class="route-copy"><strong>Lednice + Moravský kras</strong> · 1 den · program, čas a místo srazu předem</div>
-    </div>
-  </div>
-  
-<div class="hero-in">
-      <div class="hero-grid">
-        <div class="hero-left">
-          <span class="lbl">Výlety víkendové · Česko</span>
-          <h1 class="hero-title">Hotový den<br>po Česku<br><em>bez zbytečné</em><br>přípravy.</h1>
-          <p class="hero-sub">Vyberete si výlet, odešlete poptávku a dostanete detaily v messengeru. Trasa, program, čas i místo srazu jsou připravené.</p>
-          <div class="hero-cta">
-            <a href="#tours" class="btn btn-gold">Nejbližší výlety</a>
-            <a href="#" class="btn btn-ghost-w" onclick="openBook(null,event)">Rezervovat místo</a>
-          </div>
-          <div class="hero-stats">
-            <div class="hs-item"><span class="hs-num">Demo</span><span class="hs-lbl">Prototyp</span></div>
-            <div class="hs-item"><span class="hs-num">1 den</span><span class="hs-lbl">Formát</span></div>
-            <div class="hs-item"><span class="hs-num">12</span><span class="hs-lbl">Směrů</span></div>
-            <div class="hs-item"><span class="hs-num">TG/WA</span><span class="hs-lbl">Kontakt</span></div>
-          </div>
-        </div>
-        <div>
-          <div class="hero-card">
-            <div class="hc-badge"><div class="hc-dot"></div>Nejbližší výlet</div>
-            <div class="hc-title">Zámek Lednice + Moravský kras</div>
-            <div class="hc-meta">
-              <div class="hc-row"><span class="hc-icon">◈</span><span>Datum: <strong>16. května 2026</strong></span></div>
-              <div class="hc-row"><span class="hc-icon">◈</span><span>Čas: <strong>7:30 — 19:30</strong></span></div>
-              <div class="hc-row"><span class="hc-icon">◈</span><span>Formát: <strong>Skupinový výlet</strong></span></div>
-              <div class="hc-row"><span class="hc-icon">◈</span><span>Trasa: zámek, jeskyně, loďka</span></div>
-            </div>
-            <div class="hc-price">
-              <span class="hc-price-num">1 650</span>
-              <div><div style="font-family:'Cormorant',serif;font-size:1.1rem;color:var(--gold)">Kč</div><div class="hc-price-unit">/ osoba</div></div>
-            </div>
-            <div class="seats-wrap">
-              <div class="seats-bar"><div class="seats-fill"></div></div>
-              <div class="seats-txt">⚡ Zbývá několik míst</div>
-            </div>
-            <div class="hc-btns">
-              <a href="#feat" class="btn btn-ghost btn-sm" style="justify-content:center">Program</a>
-              <a href="#" class="btn btn-gold btn-sm" style="justify-content:center" onclick="openBook('Zámek Lednice + Moravský kras (16.05.2026)',event)">Rezervovat</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-</section>
+<section id="hero" class="hero ht-hero">
+   <div class="ht-grid">
+     <div class="ht-copy"><span class="ht-eyebrow">CzechTrip · Výlety z Prahy</span><h1>Česko<br><em>na jeden den.</em></h1>
+     <p class="ht-lead">Zámky, krasové jeskyně a historická města. Vyberte směr, prohlédněte si program a vyzkoušejte cestu k poptávce.</p><div class="ht-actions"><a class="ht-btn" href="#tours">Vybrat výlet</a><a class="ht-btn alt" href="#feat">Vzorový program</a></div><ul class="ht-meta"><li>Odjezd z Prahy · vzor</li><li>Ukázka tras</li></ul></div>
+     <figure class="ht-visual"><img src="scene-0.svg" width="960" height="720" alt="Původní ilustrace zámku a krajiny" loading="eager" fetchpriority="high"><figcaption>Ilustrace k ukázce</figcaption></figure>
+   </div>
+ </section>
 
 <!-- MARQUEE -->
 <div class="marquee-wrap">
@@ -521,7 +471,7 @@ footer li a:hover{color:var(--gold)}
     <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3rem;gap:2rem;flex-wrap:wrap">
       <div>
         <span class="lbl">Rozpis</span>
-        <h2>Nejbližší výlety</h2>
+        <h2>Vyberte trasu</h2><p data-ht-note>Trasy, ceny a termíny jsou ukázkové. Demo neprodává skutečné jízdenky.</p>
       </div>
       <p style="max-width:340px">Vyberte směr a odešlete poptávku - místo potvrdíme v messengeru.</p>
     </div>
@@ -538,29 +488,10 @@ footer li a:hover{color:var(--gold)}
 </section>
 
 <!-- ══ VIDEO ══ -->
-<section id="vid-sec">
-  <div class="vid-full">
-    <div class="vid-media">
-      <video id="myVid" muted loop playsinline preload="none" poster="https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Prague_07-2016_view_from_Lesser_Town_Tower_of_Charles_Bridge_img3.jpg/1280px-Prague_07-2016_view_from_Lesser_Town_Tower_of_Charles_Bridge_img3.jpg"><source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4"></video>
-      <button type="button" class="vid-play" id="vidBtn" aria-label="Přehrát video" onclick="toggleVid()">
-        <div class="vp-ring">
-          <svg viewBox="0 0 24 24" fill="white"><polygon points="8,5 19,12 8,19"/></svg>
-        </div>
-      </button>
-    </div>
-    <div class="vid-content">
-      <span class="lbl">Video pozadí</span>
-      <h2>Trasa<br><em style="font-style:italic;color:var(--gold)">jako hotový den</em></h2>
-      <span class="gold-line"></span>
-      <p>Demo video je zapojené jako funkční pozadí, aby sekce nepůsobila prázdně. Ve finální verzi lze dodat krátké video organizátora z výletů po Česku.</p>
-      <p style="margin-top:1rem">Video funguje jako lehké pozadí: autoplay, muted, loop a poster fotka zůstává fallback, pokud se video nenačte.</p>
-      <div style="display:flex;gap:.75rem;flex-wrap:wrap;margin-top:2.5rem">
-        <a href="#tours" class="btn btn-gold">Vybrat výlet</a>
-        <a href="#" class="btn btn-ghost" onclick="openBook(null,event)">Rezervovat</a>
-      </div>
-    </div>
-  </div>
-</section>
+<section id="vid-sec" class="ht-section"><div class="cnt"><h2>Jak vypadá den</h2><ol class="ht-steps">
+ <li><b>01 · Odjezd</b><span>Místo srazu a čas uvidíte v programu.</span></li>
+ <li><b>02 · Trasa</b><span>Předem vidíte zastávky i volný čas.</span></li>
+ <li><b>03 · Návrat</b><span>Karta může uvádět orientační čas návratu.</span></li></ol></div></section>
 
 
 
@@ -573,12 +504,12 @@ footer li a:hover{color:var(--gold)}
       <p style="max-width:420px">Zámky, lázeňská města, jeskyně a krásná místa v okolí Česka. Konkrétní termíny a ceny lze později upravovat podle rozpisu.</p>
     </div>
     <div class="dest-grid">
-      <a class="dest-card" href="#tours" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Lednice_%28Eisgrub%29_-_z%C3%A1mek.JPG/960px-Lednice_%28Eisgrub%29_-_z%C3%A1mek.JPG')"><div class="dest-body"><h3>Zámky Česka</h3><p>Lednice, Krumlov a další víkendové trasy.</p></div></a>
-      <a class="dest-card" href="#tours" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Karlovy_Vary_Czech.jpg/960px-Karlovy_Vary_Czech.jpg')"><div class="dest-body"><h3>Karlovy Vary</h3><p>Lázeňská procházka, kolonády a volný čas.</p></div></a>
-      <a class="dest-card" href="#tours" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Propast_Macocha_02.jpg/640px-Propast_Macocha_02.jpg')"><div class="dest-body"><h3>Moravský kras</h3><p>Jeskyně, propast Macocha a přírodní trasa.</p></div></a>
-      <a class="dest-card" href="#tours" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Historic_Centre_of_%C4%8Cesk%C3%BD_Krumlov-111747.jpg/800px-Historic_Centre_of_%C4%8Cesk%C3%BD_Krumlov-111747.jpg')"><div class="dest-body"><h3>Český Krumlov</h3><p>Historické centrum, zámek a vyhlídky.</p></div></a>
-      <a class="dest-card" href="#tours" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Prague_07-2016_view_from_Lesser_Town_Tower_of_Charles_Bridge_img3.jpg/960px-Prague_07-2016_view_from_Lesser_Town_Tower_of_Charles_Bridge_img3.jpg')"><div class="dest-body"><h3>Praha a příroda</h3><p>Večerní trasy, mosty, parky a fotoprocházky.</p></div></a>
-      <a class="dest-card" href="#tours" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/100130_150006_Dresden_Frauenkirche_winter_blue_sky-2.jpg/960px-100130_150006_Dresden_Frauenkirche_winter_blue_sky-2.jpg')"><div class="dest-body"><h3>Drážďany / Vídeň</h3><p>Městské výlety do zahraničí jako samostatný směr.</p></div></a>
+      <a class="dest-card" href="#tours" style="background-image:url('scene-3.svg')"><div class="dest-body"><h3>Zámky Česka</h3><p>Lednice, Krumlov a další víkendové trasy.</p></div></a>
+      <a class="dest-card" href="#tours" style="background-image:url('scene-0.svg')"><div class="dest-body"><h3>Karlovy Vary</h3><p>Lázeňská procházka, kolonády a volný čas.</p></div></a>
+      <a class="dest-card" href="#tours" style="background-image:url('scene-0.svg')"><div class="dest-body"><h3>Moravský kras</h3><p>Jeskyně, propast Macocha a přírodní trasa.</p></div></a>
+      <a class="dest-card" href="#tours" style="background-image:url('scene-2.svg')"><div class="dest-body"><h3>Český Krumlov</h3><p>Historické centrum, zámek a vyhlídky.</p></div></a>
+      <a class="dest-card" href="#tours" style="background-image:url('scene-2.svg')"><div class="dest-body"><h3>Praha a příroda</h3><p>Večerní trasy, mosty, parky a fotoprocházky.</p></div></a>
+      <a class="dest-card" href="#tours" style="background-image:url('scene-3.svg')"><div class="dest-body"><h3>Drážďany / Vídeň</h3><p>Městské výlety do zahraničí jako samostatný směr.</p></div></a>
     </div>
   </div>
 </section>
@@ -599,8 +530,8 @@ footer li a:hover{color:var(--gold)}
         <span class="gold-line"></span>
         <p class="feat-desc">Za jeden den jeden z nejkrásnějších zámků Česka a přírodní divy Moravského krasu: Punkevní jeskyně, propast Macocha a plavba po podzemní řece.</p>
         <div class="feat-cta">
-          <a href="#" class="btn btn-gold" onclick="openBook('Zámek Lednice + Moravský kras (16.05.2026)',event)">Rezervovat místo</a>
-          <a href="https://t.me/czechtrip_demo" class="btn btn-ghost" target="_blank">Napsat na Telegram</a>
+          <a href="#" class="btn btn-gold" onclick="openBook('Zámek Lednice + Moravský kras (vzorový termín)',event)">Rezervovat místo</a>
+          <a href="#flow" class="btn btn-ghost" target="_blank">Napsat na Telegram</a>
         </div>
       </div>
       <div>
@@ -746,11 +677,11 @@ footer li a:hover{color:var(--gold)}
         <span class="gold-line"></span>
         <p>Pošlete poptávku nebo napište přímo - ozvu se a potvrdím detaily výletu.</p>
         <div class="msg-btns">
-          <a href="https://t.me/czechtrip_demo" class="mbl mbl-tg" target="_blank">
+          <a href="#flow" class="mbl mbl-tg" target="_blank">
             <span class="mbl-ico"><svg viewBox="0 0 24 24" fill="white"><path d="M11.944 0A12 12 0 1 0 24 12 12 12 0 0 0 11.944 0zm5.952 7.338-2.021 9.52c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.884.7z"/></svg></span>
             <div class="mbl-text">Telegram<small>Napsat na Telegram</small></div>
           </a>
-          <a href="https://wa.me/420777000000" class="mbl mbl-wa" target="_blank">
+          <a href="#flow" class="mbl mbl-wa" target="_blank">
             <span class="mbl-ico"><svg viewBox="0 0 24 24" fill="white"><path d="M11.4.002C8.9-.034 3.245.639 1.035 6.143c-1.006 2.5-1.065 5.744-.977 7.71.088 1.97.32 5.669 3.051 7.675v3.122s-.019.87.538.87c.48 0 1.597-1.22 2.246-2.003 2.36.322 4.226.085 4.447.071 4.887-.552 7.797-3.18 8.165-7.112l.002-.035c.098-1.076.158-3.738-.43-5.824-.78-2.809-2.63-4.783-7.66-4.614l-.019.999c4.474-.147 5.988 1.454 6.647 3.79.524 1.881.464 4.356.375 5.337-.316 3.372-2.798 5.625-7.15 6.11-.179.02-1.888.242-4.1-.076l-.426-.065-.364.367s-1.055 1.19-1.532 1.72v-2.523l-.264-.177C2.885 14.033 2.624 11 2.545 9.15c-.078-1.78.007-4.838.894-7.062C5.108 2.5 7.83 1.013 11.402.998z"/></svg></span>
             <div class="mbl-text">WhatsApp<small>+420 XXX XXX XXX</small></div>
           </a>
@@ -758,7 +689,7 @@ footer li a:hover{color:var(--gold)}
             <span class="mbl-ico"><svg viewBox="0 0 24 24" fill="white"><path d="M24 12.073C24 5.404 18.627 0 12 0S0 5.404 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.79-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.93-1.956 1.885v2.272h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg></span>
             <div class="mbl-text">Facebook<small>Messenger</small></div>
           </a>
-          <a href="https://wa.me/420777000000" class="mbl mbl-wa" target="_blank">
+          <a href="#flow" class="mbl mbl-wa" target="_blank">
             <span class="mbl-ico"><svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg></span>
             <div class="mbl-text">WhatsApp<small>+420 XXX XXX XXX</small></div>
           </a>
@@ -777,7 +708,7 @@ footer li a:hover{color:var(--gold)}
         <div class="fg"><label>Vyberte výlet *</label>
           <select id="fi-tour">
             <option value="">— vyberte výlet —</option>
-            <option>Zámek Lednice + Moravský kras (16.05.2026)</option>
+            <option>Zámek Lednice + Moravský kras (vzorový termín)</option>
             <option>Karlovy Vary na 1 den</option>
             <option>Drážďany + shopping</option>
             <option>Český Krumlov</option>
@@ -803,10 +734,10 @@ footer li a:hover{color:var(--gold)}
   </div>
   <a href="#" class="btn btn-gold btn-full btn-sm" onclick="openBook(null,event);document.getElementById('fcta').classList.remove('vis')">Rezervovat místo</a>
   <div class="fcta-msgs">
-    <a href="https://t.me/czechtrip_demo" class="mi mi-tg" target="_blank"><svg viewBox="0 0 24 24" fill="white"><path d="M11.944 0A12 12 0 1 0 24 12 12 12 0 0 0 11.944 0zm5.952 7.338-2.021 9.52c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.884.7z"/></svg></a>
-    <a href="https://wa.me/420777000000" class="mi mi-ms" target="_blank"><svg viewBox="0 0 24 24" fill="white"><path d="M11.4.002C8.9-.034 3.245.639 1.035 6.143c-1.006 2.5-1.065 5.744-.977 7.71.088 1.97.32 5.669 3.051 7.675v3.122s-.019.87.538.87c.48 0 1.597-1.22 2.246-2.003 2.36.322 4.226.085 4.447.071 4.887-.552 7.797-3.18 8.165-7.112l.002-.035c.098-1.076.158-3.738-.43-5.824-.78-2.809-2.63-4.783-7.66-4.614l-.019.999c4.474-.147 5.988 1.454 6.647 3.79.524 1.881.464 4.356.375 5.337-.316 3.372-2.798 5.625-7.15 6.11-.179.02-1.888.242-4.1-.076l-.426-.065-.364.367s-1.055 1.19-1.532 1.72v-2.523l-.264-.177C2.885 14.033 2.624 11 2.545 9.15c-.078-1.78.007-4.838.894-7.062C5.108 2.5 7.83 1.013 11.402.998z"/></svg></a>
+    <a href="#flow" class="mi mi-tg" target="_blank"><svg viewBox="0 0 24 24" fill="white"><path d="M11.944 0A12 12 0 1 0 24 12 12 12 0 0 0 11.944 0zm5.952 7.338-2.021 9.52c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.884.7z"/></svg></a>
+    <a href="#flow" class="mi mi-ms" target="_blank"><svg viewBox="0 0 24 24" fill="white"><path d="M11.4.002C8.9-.034 3.245.639 1.035 6.143c-1.006 2.5-1.065 5.744-.977 7.71.088 1.97.32 5.669 3.051 7.675v3.122s-.019.87.538.87c.48 0 1.597-1.22 2.246-2.003 2.36.322 4.226.085 4.447.071 4.887-.552 7.797-3.18 8.165-7.112l.002-.035c.098-1.076.158-3.738-.43-5.824-.78-2.809-2.63-4.783-7.66-4.614l-.019.999c4.474-.147 5.988 1.454 6.647 3.79.524 1.881.464 4.356.375 5.337-.316 3.372-2.798 5.625-7.15 6.11-.179.02-1.888.242-4.1-.076l-.426-.065-.364.367s-1.055 1.19-1.532 1.72v-2.523l-.264-.177C2.885 14.033 2.624 11 2.545 9.15c-.078-1.78.007-4.838.894-7.062C5.108 2.5 7.83 1.013 11.402.998z"/></svg></a>
     <a href="https://www.facebook.com/" class="mi mi-fb" target="_blank"><svg viewBox="0 0 24 24" fill="white"><path d="M24 12.073C24 5.404 18.627 0 12 0S0 5.404 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.79-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.93-1.956 1.885v2.272h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg></a>
-    <a href="https://wa.me/420777000000" class="mi mi-wa" target="_blank"><svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg></a>
+    <a href="#flow" class="mi mi-wa" target="_blank"><svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg></a>
   </div>
 </div>
 
@@ -831,7 +762,7 @@ footer li a:hover{color:var(--gold)}
       <div class="fg"><label>Výlet *</label>
         <select id="mb-tour">
           <option value="">— vyberte výlet —</option>
-          <option>Zámek Lednice + Moravský kras (16.05.2026)</option>
+          <option>Zámek Lednice + Moravský kras (vzorový termín)</option>
           <option>Karlovy Vary na 1 den</option>
           <option>Drážďany + shopping</option>
           <option>Český Krumlov</option>
@@ -881,10 +812,10 @@ footer li a:hover{color:var(--gold)}
       <div>
         <h4>Kontakt</h4>
         <ul>
-          <li><a href="https://t.me/czechtrip_demo" target="_blank">Telegram</a></li>
-          <li><a href="https://wa.me/420777000000" target="_blank">WhatsApp</a></li>
+          <li><a href="#flow" target="_blank">Telegram</a></li>
+          <li><a href="#flow" target="_blank">WhatsApp</a></li>
           <li><a href="https://www.facebook.com/" target="_blank">Facebook</a></li>
-          <li><a href="https://wa.me/420777000000" target="_blank">WhatsApp</a></li>
+          <li><a href="#flow" target="_blank">WhatsApp</a></li>
           <li><a href="#contact">Poptávkový formulář</a></li>
         </ul>
       </div>
@@ -910,7 +841,7 @@ const S={
 
 // ── DATA ──
 const tours=[
-  {id:1,cat:['castle','cave','weekend'],scene:'castle',title:'Zámek Lednice + Moravský kras',date:'16.05.2026',price:'1 650 Kč',pn:'/ os.',desc:'Zámek, park, jeskyně Punkva, propast Macocha a plavba po podzemní řece.',hot:true},
+  {id:1,cat:['castle','cave','weekend'],scene:'castle',title:'Zámek Lednice + Moravský kras',date:'vzorový termín',price:'1 650 Kč',pn:'/ os.',desc:'Zámek, park, jeskyně Punkva, propast Macocha a plavba po podzemní řece.',hot:true},
   {id:2,cat:['city','weekend'],scene:'city',title:'Karlovy Vary na 1 den',date:'Brzy',price:'upřesní se',pn:'',desc:'Lázeňské město, termální prameny, krásné výhledy a volný čas.',hot:false},
   {id:3,cat:['city','weekend'],scene:'panorama',title:'Drážďany + shopping',date:'Brzy',price:'upřesní se',pn:'',desc:'Procházka městem, volný čas a pohodlný výlet za hranice.',hot:false},
   {id:4,cat:['castle','city'],scene:'bridge',title:'Český Krumlov',date:'Brzy',price:'upřesní se',pn:'',desc:'Historický zámek, jedno z nejkrásnějších českých měst, výhledy a procházka.',hot:false},
@@ -962,17 +893,17 @@ const faqs=[
 
 // ── RENDER ──
 const P={
-  castle:'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Lednice_%28Eisgrub%29_-_z%C3%A1mek.JPG/960px-Lednice_%28Eisgrub%29_-_z%C3%A1mek.JPG',
-  cave:'https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Propast_Macocha_02.jpg/640px-Propast_Macocha_02.jpg',
-  city:'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Karlovy_Vary_Czech.jpg/960px-Karlovy_Vary_Czech.jpg',
-  nature:'https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Prague_07-2016_view_from_Lesser_Town_Tower_of_Charles_Bridge_img3.jpg/960px-Prague_07-2016_view_from_Lesser_Town_Tower_of_Charles_Bridge_img3.jpg',
-  panorama:'https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/100130_150006_Dresden_Frauenkirche_winter_blue_sky-2.jpg/960px-100130_150006_Dresden_Frauenkirche_winter_blue_sky-2.jpg',
-  bridge:'https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Historic_Centre_of_%C4%8Cesk%C3%BD_Krumlov-111747.jpg/800px-Historic_Centre_of_%C4%8Cesk%C3%BD_Krumlov-111747.jpg',
-  park:'https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Prague_07-2016_view_from_Lesser_Town_Tower_of_Charles_Bridge_img3.jpg/960px-Prague_07-2016_view_from_Lesser_Town_Tower_of_Charles_Bridge_img3.jpg'
+  castle:'scene-3.svg',
+  cave:'scene-0.svg',
+  city:'scene-0.svg',
+  nature:'scene-2.svg',
+  panorama:'scene-3.svg',
+  bridge:'scene-2.svg',
+  park:'scene-2.svg'
 };
 function photoBg(k){return P[k]||P.castle}
 
-function svgBg(k){return `<div class="photo-bg" style="position:absolute;inset:0;background-image:url('${photoBg(k)}')"></div><span class="img-credit">Wikimedia</span>`}
+function svgBg(k){return `<div class="photo-bg" style="position:absolute;inset:0;background-image:url('${photoBg(k)}')"></div><span class="img-credit">Ilustrace</span>`}
 
 function renderTours(cat){
   const g=document.getElementById('tgrid');
@@ -981,7 +912,7 @@ function renderTours(cat){
     <div class="tc-card">
       <div class="tc-img">
         <div class="tc-img-inner" style="position:relative;height:100%">${svgBg(t.scene)}</div>
-        ${t.hot?'<span class="tc-tag">🔥 16 května</span>':'<span class="tc-tag tc-tag-soon">Brzy</span>'}
+        ${t.hot?'<span class="tc-tag">vzorový termín</span>':'<span class="tc-tag tc-tag-soon">Brzy</span>'}
       </div>
       <div class="tc-body">
         <div class="tc-name">${t.title}</div>
@@ -1090,17 +1021,6 @@ function openBook(name,e){
   openModal('bookModal');
 }
 
-// VIDEO
-let vidOn=false;
-function toggleVid(){
-  const v=document.getElementById('myVid'),btn=document.getElementById('vidBtn');
-  if(vidOn){v.pause();btn.classList.remove('hidden');vidOn=false;}
-  else{v.play().then(()=>{btn.classList.add('hidden');vidOn=true;}).catch(()=>{v.muted=true;v.play().then(()=>{btn.classList.add('hidden');vidOn=true;});});}
-}
-document.getElementById('myVid').addEventListener('click',toggleVid);
-document.getElementById('myVid').addEventListener('pause',()=>{document.getElementById('vidBtn').classList.remove('hidden');vidOn=false;});
-document.getElementById('myVid').addEventListener('ended',()=>{document.getElementById('vidBtn').classList.remove('hidden');vidOn=false;});
-
 // HEADER
 window.addEventListener('scroll',()=>{
   const h=document.getElementById('hdr');
@@ -1166,8 +1086,14 @@ renderFAQ();
 
 </script>
   <script src="../../assets/js/demo-sale.js"></script>
-  <script src="../../assets/js/web3forms-submit.js?v=web3forms-1"></script>
+
   <script src="../shared/demo-guide.js?v=1"></script>
+<script>
+   window.addEventListener('DOMContentLoaded',()=>{
+    const guide=document.querySelector('.nd-demo-guide, .nd-guide');const content=document.getElementById('tours');if(guide&&content)content.after(guide);
+   });
+   document.addEventListener('click',e=>{const link=e.target.closest('.demo-sale-popup a.btn.primary');if(!link)return;e.preventDefault();e.stopPropagation();location.href='../../index.html?lead=1&template=CzechTrip#contacts';},true);
+ </script>
 </body>
 </html>
 
